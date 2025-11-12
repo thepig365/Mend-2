@@ -14,13 +14,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // Only allow in development
-    if (process.env.NODE_ENV === 'production') {
-      return NextResponse.json(
-        { error: 'Not available in production' },
-        { status: 403 }
-      );
-    }
+    // Allow in all environments - email confirmation is disabled
 
     if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
       return NextResponse.json(

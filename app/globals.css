@@ -16,6 +16,8 @@
   --tiffany-light: #4DD4CF;
   --tiffany-soft: #E0F7F6;
   --tiffany-cream: #F8F6F3;
+  --journal-bg: #F5F1EB;
+  --journal-text: #1F1F1F;
 }
 
 * {
@@ -32,9 +34,28 @@ body {
 
 body {
   color: var(--text);
-  background: #F8F6F3;
+  background: #000000;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Enhancements */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* Serif font for special content */
+.font-serif {
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+/* Better text rendering */
+p {
+  text-rendering: optimizeLegibility;
 }
 
 a {
@@ -97,16 +118,31 @@ a {
   animation: scale-in 0.4s ease-out;
 }
 
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
 /* Modern card styles inspired by Headspace/Calm */
 .modern-card {
-  background: white;
+  background: #1a1a1a;
   border-radius: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.06);
+  border: 1px solid #333;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .modern-card:hover {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.3);
   transform: translateY(-2px);
+  border-color: #444;
 }
 

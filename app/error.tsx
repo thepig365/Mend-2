@@ -8,11 +8,11 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F8F6F3] px-4">
-      <div className="max-w-md w-full bg-white rounded-xl p-8 border border-gray-200 shadow-sm text-center">
+    <div className="min-h-screen flex items-center justify-center bg-black px-4">
+      <div className="max-w-md w-full bg-gray-900 rounded-xl p-8 border border-gray-700 shadow-sm text-center">
         <div className="text-4xl mb-4">😔</div>
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Something went wrong</h1>
-        <p className="text-gray-600 mb-6">
+        <h1 className="text-2xl font-bold text-white mb-2">Something went wrong</h1>
+        <p className="text-gray-300 mb-6">
           {error.message || 'An unexpected error occurred. Please try again.'}
         </p>
         <div className="flex gap-4 justify-center">
@@ -24,7 +24,7 @@ export default function Error({
           </button>
           <button
             onClick={() => window.location.href = '/'}
-            className="px-6 py-3 border border-gray-300 rounded-lg font-semibold hover:bg-gray-50 transition-colors text-gray-700"
+            className="px-6 py-3 border border-gray-600 rounded-lg font-semibold hover:bg-gray-800 transition-colors text-gray-300"
           >
             Go Home
           </button>

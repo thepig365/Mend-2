@@ -335,52 +335,72 @@ export default function EnhancedReflection({ reflection, christianMode = false }
   }, [sections.length]); // Only run when sections change
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-      {/* Header */}
-      <div className="bg-gradient-to-r from-tiffany-blue/10 to-tiffany-light/10 p-6 border-b border-gray-200">
-        <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-xl flex items-center justify-center text-4xl" style={{ backgroundColor: `${config.color}20` }}>
+    <div className="bg-gray-900 rounded-2xl border border-gray-700 shadow-xl overflow-hidden animate-scale-in">
+      {/* Header - Enhanced Design */}
+      <div className="bg-gradient-to-r from-tiffany-blue/15 via-tiffany-light/10 to-tiffany-blue/15 p-8 border-b border-gray-800">
+        <div className="flex items-center gap-6">
+          <div 
+            className="w-20 h-20 rounded-2xl flex items-center justify-center text-5xl shadow-lg transition-transform duration-300 hover:scale-110"
+            style={{ 
+              backgroundColor: `${config.color}30`,
+              boxShadow: `0 4px 12px ${config.color}30`
+            }}
+          >
             {config.emoji}
           </div>
           <div className="flex-1">
-            <h2 className="text-2xl font-bold text-gray-900">{config.label}</h2>
-            <p className="text-sm text-gray-600">
-              {new Date(reflection.created_at).toLocaleDateString('en-US', {
-                weekday: 'long',
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-              })}
+            <h2 className="text-3xl font-bold text-white mb-2">{config.label}</h2>
+            <p className="text-base text-gray-300 flex items-center gap-2">
+              <span>
+                {new Date(reflection.created_at).toLocaleDateString('en-US', {
+                  weekday: 'long',
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </span>
             </p>
           </div>
         </div>
       </div>
 
-      {/* User Input */}
+      {/* User Input - Formatted as Paragraphs */}
       {reflection.user_input && (
-        <div className="p-6 bg-gray-50 border-b border-gray-200">
-          <div className="text-sm font-semibold text-gray-700 mb-2">Your Reflection</div>
-          <p className="text-gray-800 leading-relaxed">{reflection.user_input}</p>
+        <div className="p-8 bg-gray-800 border-b border-gray-700">
+          <div className="text-base font-semibold text-white mb-4">Your Reflection</div>
+          <div className="space-y-4">
+            {reflection.user_input
+              .split(/\n\n+/)
+              .filter(para => para.trim().length > 0)
+              .map((paragraph, index) => (
+                <p key={index} className="text-gray-200 leading-relaxed text-lg font-serif">
+                  {paragraph.trim()}
+                </p>
+              ))}
+          </div>
         </div>
       )}
 
-      {/* Main Reflection - 3 Paragraphs with Headings */}
-      <div className="p-6 space-y-6">
+      {/* Main Reflection - 3 Paragraphs with Headings - Enhanced */}
+      <div className="p-8 space-y-8">
         {reflectionParagraphs.map((para, index) => {
           const sectionId = `paragraph-${index}`;
           const isExpanded = expandedSections.has(sectionId);
           
           return (
-            <div key={sectionId} className="border-b border-gray-100 last:border-0 pb-6 last:pb-0">
+            <div 
+              key={sectionId} 
+              className="border-l-4 border-tiffany-blue/30 pl-6 py-4 rounded-r-lg bg-gradient-to-r from-tiffany-soft/20 to-transparent transition-all duration-300 hover:border-tiffany-blue/60 hover:from-tiffany-soft/30"
+            >
               <SectionHeader
                 title={para.heading}
-                icon={<Heart className="w-5 h-5" />}
+                icon={<Heart className="w-6 h-6 text-tiffany-blue" />}
                 isExpanded={isExpanded}
                 onToggle={() => toggleSection(sectionId)}
               />
               {isExpanded && (
-                <div className="mt-4">
-                  <p className="text-gray-700 whitespace-pre-line leading-relaxed text-lg">
+                <div className="mt-6 animate-fade-in">
+                  <p className="text-gray-200 whitespace-pre-line leading-relaxed text-lg font-serif">
                     {para.content}
                   </p>
                 </div>
@@ -390,15 +410,25 @@ export default function EnhancedReflection({ reflection, christianMode = false }
         })}
       </div>
 
-      {/* Additional Sections */}
+      {/* Additional Sections - Enhanced Design */}
       {sections.length > 0 && (
-        <div className="border-t border-gray-200 divide-y divide-gray-200">
+        <div className="border-t-2 border-gray-800 bg-gradient-to-b from-gray-900/60 to-black">
           {sections.map((section, index) => {
             const sectionId = `section-${index}`;
             const isExpanded = expandedSections.has(sectionId);
             
             return (
-              <div key={sectionId} className={`p-6 ${section.type === 'healing-prayer' ? 'bg-gradient-to-r from-purple-50/50 to-blue-50/50 border-l-4 border-purple-400' : ''}`}>
+              <div 
+                key={sectionId} 
+                className={`
+                  p-8 transition-all duration-300
+                  ${section.type === 'healing-prayer' 
+                    ? 'bg-gradient-to-r from-purple-900/80 via-blue-900/60 to-purple-900/80 border-l-4 border-purple-500 shadow-inner' 
+                    : 'border-l-4 border-transparent hover:border-gray-700'
+                  }
+                  ${index < sections.length - 1 ? 'border-b border-gray-800' : ''}
+                `}
+              >
                 <SectionHeader
                   title={section.title}
                   icon={section.icon}
@@ -406,20 +436,22 @@ export default function EnhancedReflection({ reflection, christianMode = false }
                   onToggle={() => toggleSection(sectionId)}
                 />
                 {isExpanded && (
-                  <div className="mt-4">
+                  <div className="mt-6 animate-fade-in">
                     {/* Healing by Praying Section - Prominent Display */}
                     {section.type === 'healing-prayer' && section.bibleVerse ? (
-                      <div className="bg-gradient-to-br from-purple-50 via-blue-50 to-purple-50 border-2 border-purple-300 rounded-xl p-6 shadow-lg">
+                      <div className="bg-gradient-to-br from-purple-900 via-blue-900 to-purple-900 border-2 border-purple-700 rounded-2xl p-8 shadow-xl">
                         {/* Bible Scripture - Prominent */}
-                        <div className="mb-6 pb-6 border-b-2 border-purple-200">
-                          <div className="flex items-start gap-3 mb-3">
-                            <BookOpen className="w-6 h-6 text-blue-600 mt-1 flex-shrink-0" />
+                        <div className="mb-8 pb-8 border-b-2 border-purple-800">
+                          <div className="flex items-start gap-4 mb-4">
+                            <div className="w-12 h-12 rounded-xl bg-blue-800 flex items-center justify-center flex-shrink-0">
+                              <BookOpen className="w-6 h-6 text-blue-300" />
+                            </div>
                             <div className="flex-1">
-                              <h4 className="text-lg font-bold text-gray-900 mb-2">Bible Scripture</h4>
-                              <p className="text-xl text-gray-800 leading-relaxed font-serif mb-3">
+                              <h4 className="text-xl font-bold text-white mb-4">Bible Scripture</h4>
+                              <blockquote className="text-2xl text-gray-100 leading-relaxed font-serif mb-4 italic">
                                 "{section.bibleVerse.text}"
-                              </p>
-                              <p className="text-sm font-semibold text-blue-700">
+                              </blockquote>
+                              <p className="text-base font-semibold text-blue-400">
                                 — {section.bibleVerse.reference}
                               </p>
                             </div>
@@ -428,11 +460,13 @@ export default function EnhancedReflection({ reflection, christianMode = false }
                         
                         {/* Prayer - Based on Scripture */}
                         <div>
-                          <div className="flex items-start gap-3">
-                            <Heart className="w-6 h-6 text-purple-600 mt-1 flex-shrink-0" />
+                          <div className="flex items-start gap-4">
+                            <div className="w-12 h-12 rounded-xl bg-purple-800 flex items-center justify-center flex-shrink-0">
+                              <Heart className="w-6 h-6 text-purple-300" />
+                            </div>
                             <div className="flex-1">
-                              <h4 className="text-lg font-bold text-gray-900 mb-3">Prayer</h4>
-                              <p className="text-gray-700 whitespace-pre-line leading-relaxed text-lg">
+                              <h4 className="text-xl font-bold text-white mb-4">Prayer</h4>
+                              <p className="text-gray-200 whitespace-pre-line leading-relaxed text-lg font-serif">
                                 {section.content}
                               </p>
                             </div>
@@ -441,16 +475,16 @@ export default function EnhancedReflection({ reflection, christianMode = false }
                       </div>
                     ) : (
                       <div className={`p-4 rounded-lg ${
-                        section.type === 'scripture' ? 'bg-blue-50 border border-blue-200' :
-                        section.type === 'prayer' ? 'bg-purple-50 border border-purple-200' :
-                        section.type === 'quote' ? 'bg-amber-50 border border-amber-200' :
-                        section.type === 'music' ? 'bg-pink-50 border border-pink-200' :
-                        'bg-gray-50 border border-gray-200'
+                        section.type === 'scripture' ? 'bg-blue-900/40 border border-blue-700' :
+                        section.type === 'prayer' ? 'bg-purple-900/40 border border-purple-700' :
+                        section.type === 'quote' ? 'bg-amber-900/30 border border-amber-700/70' :
+                        section.type === 'music' ? 'bg-gray-800 border border-tiffany-blue/40' :
+                        'bg-gray-800 border border-gray-700'
                       }`}>
                         {/* Music Section - Show clickable links */}
                         {section.type === 'music' && section.links && section.links.length > 0 ? (
                           <div>
-                            <p className="text-gray-600 text-sm mb-4">Click on any song to listen on YouTube:</p>
+                            <p className="text-gray-300 text-sm mb-4">Click on any song to listen on YouTube:</p>
                             <div className="space-y-3">
                               {section.links.map((link, linkIndex) => (
                                 <a
@@ -458,11 +492,11 @@ export default function EnhancedReflection({ reflection, christianMode = false }
                                   href={link.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="flex items-center gap-3 px-4 py-3 bg-white rounded-lg border-2 border-pink-300 hover:border-pink-400 hover:bg-pink-50 transition-all text-pink-700 font-medium group"
+                                  className="flex items-center gap-3 px-4 py-3 bg-gray-700 rounded-lg border-2 border-tiffany-blue/40 hover:border-tiffany-blue/80 hover:bg-tiffany-blue/10 transition-all text-white font-medium group"
                                 >
-                                  <Music className="w-5 h-5 text-pink-600" />
+                                  <Music className="w-5 h-5 text-tiffany-light" />
                                   <span className="flex-1">{link.text}</span>
-                                  <ExternalLink className="w-4 h-4 opacity-60 group-hover:opacity-100" />
+                                  <ExternalLink className="w-4 h-4 opacity-60 group-hover:opacity-100 text-tiffany-light" />
                                 </a>
                               ))}
                             </div>
@@ -470,18 +504,18 @@ export default function EnhancedReflection({ reflection, christianMode = false }
                         ) : section.type === 'quote' ? (
                           // Quote Section - Format nicely
                           <div className="space-y-3">
-                            <blockquote className="text-lg italic text-gray-800 leading-relaxed border-l-4 border-amber-400 pl-4">
+                            <blockquote className="text-lg italic text-gray-100 leading-relaxed border-l-4 border-amber-500 pl-4">
                               {section.content.split(' - ')[0]?.replace(/^["']|["']$/g, '')}
                             </blockquote>
                             {section.content.includes(' - ') && (
-                              <p className="text-sm text-gray-600 text-right">
+                              <p className="text-sm text-gray-300 text-right">
                                 — {section.content.split(' - ')[1]?.trim()}
                               </p>
                             )}
                           </div>
                         ) : (
                           // Other sections
-                          <p className="text-gray-700 whitespace-pre-line leading-relaxed">
+                          <p className="text-gray-200 whitespace-pre-line leading-relaxed">
                             {section.content}
                           </p>
                         )}
@@ -512,11 +546,11 @@ function SectionHeader({
   return (
     <button
       onClick={onToggle}
-      className="w-full flex items-center justify-between text-left hover:bg-gray-50 -m-2 p-2 rounded-lg transition-colors group"
+      className="w-full flex items-center justify-between text-left hover:bg-gray-800 -m-2 p-2 rounded-lg transition-colors group"
     >
       <div className="flex items-center gap-3">
         <div className="text-tiffany-blue group-hover:text-tiffany-dark transition-colors">{icon}</div>
-        <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+        <h3 className="text-lg font-semibold text-white">{title}</h3>
       </div>
       {isExpanded ? (
         <ChevronUp className="w-5 h-5 text-gray-400" />

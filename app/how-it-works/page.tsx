@@ -14,8 +14,8 @@ export default async function HowItWorksPage() {
       } = await supabase.auth.getUser();
       user = supabaseUser;
     } catch (error) {
-      // If Supabase fails, continue without user (test mode)
-      console.warn('Supabase not available, running in test mode');
+      // If Supabase fails, continue without user
+      console.warn('Supabase not available');
     }
   }
 
@@ -37,7 +37,7 @@ export default async function HowItWorksPage() {
   ];
 
   return (
-    <div className="bg-gradient-to-b from-[#F8F6F3] to-white min-h-screen">
+    <div className="bg-black min-h-screen">
       {/* Hero Section */}
       <section className="relative py-20 px-4 overflow-hidden">
         <div className="container mx-auto max-w-4xl text-center">
@@ -46,10 +46,10 @@ export default async function HowItWorksPage() {
               <span className="text-4xl">🕊️</span>
             </div>
           </div>
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900 tracking-tight">
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-white tracking-tight">
             How <span className="bg-gradient-to-r from-tiffany-blue via-tiffany-light to-tiffany-blue bg-clip-text text-transparent">Mend</span> Works
           </h1>
-          <p className="text-xl md:text-2xl text-gray-600 mb-8 leading-relaxed max-w-3xl mx-auto">
+          <p className="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed max-w-3xl mx-auto">
             An emotional healing ecosystem that unites AI-guided digital reflection
             with real-world art therapy and community connection.
           </p>
@@ -64,13 +64,13 @@ export default async function HowItWorksPage() {
       </section>
 
       {/* The Concept */}
-      <section className="py-16 px-4 bg-white">
+      <section className="py-16 px-4 bg-black">
         <div className="container mx-auto max-w-5xl">
           <div className="modern-card p-10 md:p-12">
-            <h2 className="text-4xl font-bold text-gray-900 mb-6 text-center">
+            <h2 className="text-4xl font-bold text-white mb-6 text-center">
               The Mend Concept
             </h2>
-            <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
+            <div className="space-y-6 text-lg text-gray-300 leading-relaxed">
               <p>
                 Mend is built on a simple yet powerful idea: <strong>healing happens when digital tools meet human connection.</strong> We've created an ecosystem that starts with AI-powered emotional intelligence and extends into real-world therapeutic experiences.
               </p>
@@ -86,13 +86,13 @@ export default async function HowItWorksPage() {
       </section>
 
       {/* Core Features */}
-      <section className="py-16 px-4 bg-gradient-to-b from-white to-[#F8F6F3]">
+      <section className="py-16 px-4 bg-gray-900">
         <div className="container mx-auto max-w-7xl">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-4xl font-bold text-white mb-4">
               Core Features
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
               Everything you need for your emotional healing journey
             </p>
           </div>
@@ -103,10 +103,10 @@ export default async function HowItWorksPage() {
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                 <span className="text-3xl">🧠</span>
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+              <h3 className="text-2xl font-bold text-white mb-4">
                 Emotion Intelligence
               </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed">
                 Our AI-powered system understands 14 distinct negative emotions—from light feelings like disappointment to very heavy emotions like grief and despair. It personalizes your experience based on your unique emotional landscape, providing targeted support when you need it most.
               </p>
             </div>
@@ -119,7 +119,7 @@ export default async function HowItWorksPage() {
               <h3 className="text-2xl font-bold text-gray-900 mb-4">
                 AI Reflections
               </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed">
                 Powered by Claude AI, receive personalized 3-paragraph reflections that help you understand and process your emotions. Each reflection is tailored to your specific emotional state, providing empathy, insight, and gentle guidance.
               </p>
             </div>
@@ -132,7 +132,7 @@ export default async function HowItWorksPage() {
               <h3 className="text-2xl font-bold text-gray-900 mb-4">
                 Mood Tracking
               </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed">
                 Track your emotional journey with visual emotion pickers, intensity sliders (1-10), and optional notes. Watch your patterns emerge over time and gain insights into your emotional rhythms and triggers.
               </p>
             </div>
@@ -145,7 +145,7 @@ export default async function HowItWorksPage() {
               <h3 className="text-2xl font-bold text-gray-900 mb-4">
                 Reflection Library
               </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed">
                 Browse, search, and filter all your reflections. View them in grid or list mode, download beautiful reflection cards as images, and revisit your healing journey whenever you need encouragement.
               </p>
             </div>
@@ -158,7 +158,7 @@ export default async function HowItWorksPage() {
               <h3 className="text-2xl font-bold text-gray-900 mb-4">
                 Christian Mode
               </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed">
                 Optional Scripture and prayer guidance integrated into your reflections. Access curated biblical content, prayers, and spiritual wisdom that aligns with your emotional needs and faith journey.
               </p>
             </div>
@@ -171,7 +171,7 @@ export default async function HowItWorksPage() {
               <h3 className="text-2xl font-bold text-gray-900 mb-4">
                 Dashboard
               </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed">
                 View your healing statistics, mood trends, and recent reflections all in one place. Track your progress, celebrate milestones, and gain a holistic view of your emotional wellbeing journey.
               </p>
             </div>
@@ -180,13 +180,13 @@ export default async function HowItWorksPage() {
       </section>
 
       {/* The Journey */}
-      <section className="py-16 px-4 bg-white">
+      <section className="py-16 px-4 bg-black">
         <div className="container mx-auto max-w-5xl">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-4xl font-bold text-white mb-4">
               Your Healing Journey
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
               From digital reflection to real-world connection
             </p>
           </div>
@@ -199,13 +199,13 @@ export default async function HowItWorksPage() {
                   <span className="text-3xl font-bold text-white">1</span>
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">
+                  <h3 className="text-2xl font-bold text-white mb-3">
                     Start with Digital Reflection
                   </h3>
-                  <p className="text-gray-600 leading-relaxed text-lg mb-4">
+                  <p className="text-gray-300 leading-relaxed text-lg mb-4">
                     Begin your journey in the comfort of your own space. Use Mend's mood tracking to check in with yourself, then receive AI-powered reflections that help you understand and process your emotions.
                   </p>
-                  <ul className="list-disc list-inside text-gray-600 space-y-2 ml-4">
+                  <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4">
                     <li>Track your daily emotions with visual pickers</li>
                     <li>Receive personalized AI reflections</li>
                     <li>Build your reflection library over time</li>
@@ -224,7 +224,7 @@ export default async function HowItWorksPage() {
                   <h3 className="text-2xl font-bold text-gray-900 mb-3">
                     Explore Your Emotional Landscape
                   </h3>
-                  <p className="text-gray-600 leading-relaxed text-lg mb-4">
+                  <p className="text-gray-300 leading-relaxed text-lg mb-4">
                     Mend's emotion intelligence system recognizes 14 distinct negative emotions and provides targeted support for each. Whether you're experiencing disappointment, anxiety, grief, or despair, you'll receive content and reflections specifically designed for your emotional state.
                   </p>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
@@ -232,9 +232,9 @@ export default async function HowItWorksPage() {
                       const config = getEmotionConfig(emotion as any);
                       if (!config) return null;
                       return (
-                        <div key={emotion} className="flex items-center gap-2 p-2 rounded-lg bg-gray-50">
+                        <div key={emotion} className="flex items-center gap-2 p-2 rounded-lg bg-gray-800">
                           <span className="text-xl">{config.emoji}</span>
-                          <span className="text-sm font-medium text-gray-700">{config.label}</span>
+                          <span className="text-sm font-medium text-white">{config.label}</span>
                         </div>
                       );
                     })}
@@ -253,37 +253,37 @@ export default async function HowItWorksPage() {
                   <h3 className="text-2xl font-bold text-gray-900 mb-3">
                     Connect with Bayview Hub
                   </h3>
-                  <p className="text-gray-600 leading-relaxed text-lg mb-4">
+                  <p className="text-gray-300 leading-relaxed text-lg mb-4">
                     When you're ready to deepen your healing, Mend connects you with Bayview Hub in Mornington Peninsula. Here, digital reflection meets real-world therapeutic experiences:
                   </p>
                   <div className="grid md:grid-cols-2 gap-4 mt-4">
-                    <div className="p-4 bg-gradient-to-br from-tiffany-soft to-white rounded-lg border border-tiffany-blue/20">
+                    <div className="p-4 bg-gray-800 rounded-lg border border-gray-700">
                       <div className="flex items-center gap-3 mb-2">
                         <span className="text-2xl">🎨</span>
-                        <h4 className="font-bold text-gray-900">Art Therapy</h4>
+                        <h4 className="font-bold text-white">Art Therapy</h4>
                       </div>
-                      <p className="text-sm text-gray-600">Workshops and creative expression sessions</p>
+                      <p className="text-sm text-gray-300">Workshops and creative expression sessions</p>
                     </div>
-                    <div className="p-4 bg-gradient-to-br from-tiffany-soft to-white rounded-lg border border-tiffany-blue/20">
+                    <div className="p-4 bg-gray-800 rounded-lg border border-gray-700">
                       <div className="flex items-center gap-3 mb-2">
                         <span className="text-2xl">🌿</span>
-                        <h4 className="font-bold text-gray-900">Healing Gardens</h4>
+                        <h4 className="font-bold text-white">Healing Gardens</h4>
                       </div>
-                      <p className="text-sm text-gray-600">Peaceful spaces for reflection and connection</p>
+                      <p className="text-sm text-gray-300">Peaceful spaces for reflection and connection</p>
                     </div>
-                    <div className="p-4 bg-gradient-to-br from-tiffany-soft to-white rounded-lg border border-tiffany-blue/20">
+                    <div className="p-4 bg-gray-800 rounded-lg border border-gray-700">
                       <div className="flex items-center gap-3 mb-2">
                         <span className="text-2xl">👥</span>
-                        <h4 className="font-bold text-gray-900">Support Groups</h4>
+                        <h4 className="font-bold text-white">Support Groups</h4>
                       </div>
-                      <p className="text-sm text-gray-600">Community gatherings for shared healing</p>
+                      <p className="text-sm text-gray-300">Community gatherings for shared healing</p>
                     </div>
-                    <div className="p-4 bg-gradient-to-br from-tiffany-soft to-white rounded-lg border border-tiffany-blue/20">
+                    <div className="p-4 bg-gray-800 rounded-lg border border-gray-700">
                       <div className="flex items-center gap-3 mb-2">
                         <span className="text-2xl">🖼️</span>
-                        <h4 className="font-bold text-gray-900">Gallery Exhibitions</h4>
+                        <h4 className="font-bold text-white">Gallery Exhibitions</h4>
                       </div>
-                      <p className="text-sm text-gray-600">Art shows featuring community healing journeys</p>
+                      <p className="text-sm text-gray-300">Art shows featuring community healing journeys</p>
                     </div>
                   </div>
                 </div>
@@ -300,7 +300,7 @@ export default async function HowItWorksPage() {
                   <h3 className="text-2xl font-bold text-gray-900 mb-3">
                     Build Lasting Resilience
                   </h3>
-                  <p className="text-gray-600 leading-relaxed text-lg">
+                  <p className="text-gray-300 leading-relaxed text-lg">
                     As you continue your journey, Mend helps you build emotional resilience. Track your progress, identify patterns, and celebrate growth. Your reflection library becomes a testament to your healing journey, and your dashboard shows how far you've come.
                   </p>
                 </div>
@@ -311,36 +311,36 @@ export default async function HowItWorksPage() {
       </section>
 
       {/* The Technology */}
-      <section className="py-16 px-4 bg-gradient-to-b from-[#F8F6F3] to-white">
+      <section className="py-16 px-4 bg-gray-900">
         <div className="container mx-auto max-w-5xl">
           <div className="modern-card p-10 md:p-12">
-            <h2 className="text-4xl font-bold text-gray-900 mb-6 text-center">
+            <h2 className="text-4xl font-bold text-white mb-6 text-center">
               Powered by Advanced Technology
             </h2>
             <div className="grid md:grid-cols-2 gap-8">
               <div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                <h3 className="text-2xl font-bold text-white mb-4 flex items-center gap-3">
                   <span className="text-3xl">🤖</span>
                   AI-Powered Intelligence
                 </h3>
-                <p className="text-gray-600 leading-relaxed mb-4">
+                <p className="text-gray-300 leading-relaxed mb-4">
                   Mend uses Anthropic's Claude AI to generate empathetic, personalized reflections. Our emotion-specific prompts ensure that every reflection is tailored to your unique emotional state and healing needs.
                 </p>
-                <ul className="list-disc list-inside text-gray-600 space-y-2">
+                <ul className="list-disc list-inside text-gray-300 space-y-2">
                   <li>Natural language emotion detection</li>
                   <li>Context-aware reflection generation</li>
                   <li>Personalized content curation</li>
                 </ul>
               </div>
               <div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                <h3 className="text-2xl font-bold text-white mb-4 flex items-center gap-3">
                   <span className="text-3xl">🗄️</span>
                   Secure & Private
                 </h3>
-                <p className="text-gray-600 leading-relaxed mb-4">
+                <p className="text-gray-300 leading-relaxed mb-4">
                   Your emotional data is protected with enterprise-grade security. Built on Supabase, Mend ensures your reflections, mood entries, and personal information remain private and secure.
                 </p>
-                <ul className="list-disc list-inside text-gray-600 space-y-2">
+                <ul className="list-disc list-inside text-gray-300 space-y-2">
                   <li>End-to-end encryption</li>
                   <li>GDPR compliant</li>
                   <li>Your data, your control</li>
@@ -352,13 +352,13 @@ export default async function HowItWorksPage() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-20 px-4 bg-gradient-to-b from-white via-tiffany-soft/20 to-white">
+      <section className="py-20 px-4 bg-black">
         <div className="container mx-auto max-w-4xl text-center">
           <div className="modern-card p-12 md:p-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
               Ready to Begin?
             </h2>
-            <p className="text-xl text-gray-600 mb-10 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-xl text-gray-300 mb-10 leading-relaxed max-w-2xl mx-auto">
               Start your healing journey today. Experience the power of AI-guided reflection
               and discover the path to emotional wholeness.
             </p>
@@ -372,8 +372,8 @@ export default async function HowItWorksPage() {
                     Start Your Journey
                   </Link>
                   <Link
-                    href="/test/reflect"
-                    className="px-10 py-5 border-2 border-gray-200 rounded-2xl font-semibold hover:border-tiffany-blue/50 hover:bg-white/80 transition-all duration-300 text-lg text-gray-700 hover:text-tiffany-blue"
+                    href="/reflect"
+                    className="px-10 py-5 border-2 border-gray-600 rounded-2xl font-semibold hover:border-tiffany-blue/50 hover:bg-gray-800 transition-all duration-300 text-lg text-gray-300 hover:text-tiffany-blue"
                   >
                     Try It Free
                   </Link>

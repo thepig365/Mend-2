@@ -6,10 +6,18 @@ export async function createClient() {
 
   // Check if Supabase is configured
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-    throw new Error(
-      'Supabase is not configured. Please add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to your .env.local file.\n' +
-      'For test mode (reflections only), you can use the app without Supabase.\n' +
-      'Get your keys from: https://supabase.com/dashboard/project/_/settings/api'
+    // Return a mock client that won't crash but will fail gracefully
+        // This allows the app to run without Supabase configuration
+    const { createServerClient } = await import('@supabase/ssr');
+    return createServerClient(
+      'https://placeholder.supabase.co',
+      'placeholder-key',
+      {
+        cookies: {
+          getAll() { return []; },
+          setAll() {},
+        },
+      }
     );
   }
 

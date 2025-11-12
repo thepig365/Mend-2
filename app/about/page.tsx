@@ -15,8 +15,8 @@ export default async function AboutPage() {
       } = await supabase.auth.getUser();
       user = supabaseUser;
     } catch (error) {
-      // If Supabase fails, continue without user (test mode)
-      console.warn('Supabase not available, running in test mode');
+      // If Supabase fails, continue without user
+      console.warn('Supabase not available');
     }
   }
 
@@ -38,14 +38,14 @@ export default async function AboutPage() {
   ];
 
   return (
-    <div className="bg-gradient-to-b from-[#F8F6F3] to-white min-h-screen">
+    <div className="bg-black min-h-screen">
       {/* Hero Section */}
       <section className="relative py-20 px-4 overflow-hidden">
         <div className="container mx-auto max-w-4xl text-center">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900 tracking-tight">
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-white tracking-tight">
             About <span className="bg-gradient-to-r from-tiffany-blue via-tiffany-light to-tiffany-blue bg-clip-text text-transparent">Mend</span>
           </h1>
-          <p className="text-xl md:text-2xl text-gray-600 mb-8 leading-relaxed max-w-3xl mx-auto">
+          <p className="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed max-w-3xl mx-auto">
             An emotional healing ecosystem that unites AI-guided digital reflection
             with real-world art therapy and community connection.
           </p>
@@ -53,11 +53,11 @@ export default async function AboutPage() {
       </section>
 
       {/* Who is Mend */}
-      <section className="py-16 px-4 bg-white">
+      <section className="py-16 px-4 bg-black">
         <div className="container mx-auto max-w-4xl">
           <div className="modern-card p-10 md:p-12">
-            <h2 className="text-4xl font-bold text-gray-900 mb-6">Who is Mend?</h2>
-            <div className="space-y-4 text-lg text-gray-700 leading-relaxed">
+            <h2 className="text-4xl font-bold text-white mb-6">Who is Mend?</h2>
+            <div className="space-y-4 text-lg text-gray-300 leading-relaxed">
               <p>
                 Mend is a comprehensive self-reconciliation platform designed to support
                 individuals on their journey toward emotional healing and inner peace. We
@@ -83,12 +83,12 @@ export default async function AboutPage() {
       </section>
 
       {/* Problems We Solve */}
-      <section className="py-16 px-4 bg-gradient-to-b from-white to-[#F8F6F3]">
+      <section className="py-16 px-4 bg-gray-900">
         <div className="container mx-auto max-w-6xl">
-          <h2 className="text-4xl font-bold text-center text-gray-900 mb-4">
+          <h2 className="text-4xl font-bold text-center text-white mb-4">
             What Problems Does Mend Solve?
           </h2>
-          <p className="text-xl text-gray-600 text-center mb-12 max-w-3xl mx-auto">
+          <p className="text-xl text-gray-300 text-center mb-12 max-w-3xl mx-auto">
             We address the complex challenges of emotional healing and self-reconciliation
           </p>
 
@@ -97,10 +97,10 @@ export default async function AboutPage() {
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-tiffany-blue/20 to-tiffany-light/20 flex items-center justify-center mb-6">
                 <span className="text-3xl">💔</span>
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+              <h3 className="text-2xl font-bold text-white mb-4">
                 Unprocessed Emotions
               </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed">
                 Many people carry unresolved emotions—grief, guilt, shame, anger—that weigh
                 heavily on their hearts. Without proper processing, these emotions can lead
                 to anxiety, depression, and relationship difficulties. Mend provides a
@@ -115,7 +115,7 @@ export default async function AboutPage() {
               <h3 className="text-2xl font-bold text-gray-900 mb-4">
                 Disconnection from Self
               </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed">
                 In our fast-paced world, we often lose touch with our inner selves. We
                 suppress emotions, ignore our needs, and forget how to truly listen to our
                 hearts. Mend helps you reconnect with your authentic self through guided
@@ -130,7 +130,7 @@ export default async function AboutPage() {
               <h3 className="text-2xl font-bold text-gray-900 mb-4">
                 Lack of Support
               </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed">
                 Healing is difficult to do alone. Many people struggle because they lack
                 access to professional therapy, supportive communities, or understanding
                 friends and family. Mend bridges this gap by connecting you with both
@@ -145,7 +145,7 @@ export default async function AboutPage() {
               <h3 className="text-2xl font-bold text-gray-900 mb-4">
                 No Clear Path Forward
               </h3>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed">
                 When you're struggling emotionally, it's hard to know where to start or
                 how to move forward. Mend provides a structured yet flexible approach to
                 healing, with personalized reflections, mood tracking, and clear pathways
@@ -157,13 +157,13 @@ export default async function AboutPage() {
       </section>
 
       {/* Understanding Difficult Emotions */}
-      <section className="py-16 px-4 bg-white">
+      <section className="py-16 px-4 bg-black">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-4xl font-bold text-white mb-4">
               Understanding Difficult Emotions
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
               All emotions are valid and serve a purpose. Here's how Mend helps you work
               through challenging feelings:
             </p>
@@ -178,9 +178,9 @@ export default async function AboutPage() {
                     <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${config.color}20` }}>
                       <span className="text-2xl">{config.emoji}</span>
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900">{config.label}</h3>
+                    <h3 className="text-xl font-bold text-white">{config.label}</h3>
                   </div>
-                  <p className="text-gray-600 text-sm leading-relaxed">
+                  <p className="text-gray-300 text-sm leading-relaxed">
                     {emotion === 'disappointment' && 'Disappointment comes when expectations aren\'t met. Mend helps you process these feelings and find acceptance and growth.'}
                     {emotion === 'regret' && 'Regret reflects on past choices. Mend guides you to learn from the past and move forward with self-forgiveness.'}
                     {emotion === 'anxiety' && 'Anxiety is your body\'s response to perceived threats. Mend helps you identify triggers and develop healthy coping strategies.'}
@@ -204,13 +204,13 @@ export default async function AboutPage() {
       </section>
 
       {/* How to Mend Your Heart */}
-      <section className="py-16 px-4 bg-gradient-to-b from-[#F8F6F3] to-white">
+      <section className="py-16 px-4 bg-gray-900">
         <div className="container mx-auto max-w-5xl">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="text-4xl font-bold text-white mb-4">
               How to Mend Your Heart: The Path to Self-Reconciliation
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
               Self-reconciliation is the process of making peace with yourself—accepting
               your past, understanding your present, and moving forward with compassion.
             </p>
@@ -223,10 +223,10 @@ export default async function AboutPage() {
                   <span className="text-3xl font-bold text-white">1</span>
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">
+                  <h3 className="text-2xl font-bold text-white mb-3">
                     Acknowledge Your Feelings
                   </h3>
-                  <p className="text-gray-600 leading-relaxed text-lg">
+                  <p className="text-gray-300 leading-relaxed text-lg">
                     The first step to healing is acknowledging what you're feeling without
                     judgment. Use Mend's mood tracking to regularly check in with yourself
                     and identify patterns in your emotional landscape.
@@ -244,7 +244,7 @@ export default async function AboutPage() {
                   <h3 className="text-2xl font-bold text-gray-900 mb-3">
                     Reflect with Compassion
                   </h3>
-                  <p className="text-gray-600 leading-relaxed text-lg">
+                  <p className="text-gray-300 leading-relaxed text-lg">
                     Through AI-guided reflections, explore your emotions with curiosity
                     rather than criticism. Mend's personalized reflections help you
                     understand the roots of your feelings and see yourself with the same
@@ -263,7 +263,7 @@ export default async function AboutPage() {
                   <h3 className="text-2xl font-bold text-gray-900 mb-3">
                     Process and Release
                   </h3>
-                  <p className="text-gray-600 leading-relaxed text-lg">
+                  <p className="text-gray-300 leading-relaxed text-lg">
                     Writing about your experiences helps process difficult emotions. Mend's
                     reflection library becomes a safe space to express yourself fully,
                     download your insights, and track your healing journey over time.
@@ -281,7 +281,7 @@ export default async function AboutPage() {
                   <h3 className="text-2xl font-bold text-gray-900 mb-3">
                     Connect with Community
                   </h3>
-                  <p className="text-gray-600 leading-relaxed text-lg">
+                  <p className="text-gray-300 leading-relaxed text-lg">
                     Healing happens in connection. Mend connects you with Bayview Hub,
                     where art therapy workshops, support groups, and healing gardens offer
                     opportunities to process emotions through creative expression and
@@ -300,7 +300,7 @@ export default async function AboutPage() {
                   <h3 className="text-2xl font-bold text-gray-900 mb-3">
                     Practice Self-Forgiveness
                   </h3>
-                  <p className="text-gray-600 leading-relaxed text-lg">
+                  <p className="text-gray-300 leading-relaxed text-lg">
                     Self-reconciliation requires forgiving yourself for past mistakes and
                     accepting your humanity. Mend's content library provides Scripture,
                     quotes, and wisdom to support you in this journey toward self-acceptance.
@@ -318,7 +318,7 @@ export default async function AboutPage() {
                   <h3 className="text-2xl font-bold text-gray-900 mb-3">
                     Build Resilience
                   </h3>
-                  <p className="text-gray-600 leading-relaxed text-lg">
+                  <p className="text-gray-300 leading-relaxed text-lg">
                     Healing is not linear. Mend helps you build emotional resilience by
                     tracking your progress, celebrating small wins, and providing tools to
                     navigate future challenges with greater wisdom and self-compassion.
@@ -331,13 +331,13 @@ export default async function AboutPage() {
       </section>
 
       {/* The Mend Approach */}
-      <section className="py-16 px-4 bg-white">
+      <section className="py-16 px-4 bg-black">
         <div className="container mx-auto max-w-5xl">
           <div className="modern-card p-10 md:p-12">
-            <h2 className="text-4xl font-bold text-gray-900 mb-6 text-center">
+            <h2 className="text-4xl font-bold text-white mb-6 text-center">
               The Mend Approach
             </h2>
-            <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
+            <div className="space-y-6 text-lg text-gray-300 leading-relaxed">
               <p>
                 <strong>Digital + Physical:</strong> Mend uniquely combines AI-powered
                 digital reflection with real-world therapeutic experiences. Start your
@@ -366,13 +366,13 @@ export default async function AboutPage() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-20 px-4 bg-gradient-to-b from-white via-tiffany-soft/20 to-white">
+      <section className="py-20 px-4 bg-gray-900">
         <div className="container mx-auto max-w-4xl text-center">
           <div className="modern-card p-12 md:p-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
               Begin Your Healing Journey
             </h2>
-            <p className="text-xl text-gray-600 mb-10 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-xl text-gray-300 mb-10 leading-relaxed max-w-2xl mx-auto">
               Take the first step toward self-reconciliation. Join Mend today and discover
               a compassionate path to emotional healing.
             </p>
@@ -387,7 +387,7 @@ export default async function AboutPage() {
                   </Link>
                   <Link
                     href="/login"
-                    className="px-10 py-5 border-2 border-gray-200 rounded-2xl font-semibold hover:border-tiffany-blue/50 hover:bg-white/80 transition-all duration-300 text-lg text-gray-700 hover:text-tiffany-blue"
+                    className="px-10 py-5 border-2 border-gray-600 rounded-2xl font-semibold hover:border-tiffany-blue/50 hover:bg-gray-800 transition-all duration-300 text-lg text-gray-300 hover:text-tiffany-blue"
                   >
                     Sign In
                   </Link>

@@ -22,6 +22,8 @@ export default function SignupForm() {
     setLoading(true);
     setError(null);
 
+    // Note: We'll let Supabase handle the error if not configured
+
     // Validate email
     if (!validateEmail(email)) {
       setError('Please enter a valid email address');
@@ -89,26 +91,34 @@ export default function SignupForm() {
         router.refresh();
       }
     } catch (error: any) {
-      setError(error.message || 'An error occurred');
+      console.error('Sign up error:', error);
+      // Provide more helpful error messages
+      if (error.message?.includes('already registered') || error.message?.includes('already exists')) {
+        setError('An account with this email already exists. Please sign in instead.');
+      } else if (error.message?.includes('network') || error.message?.includes('fetch')) {
+        setError('Network error. Please check your internet connection and try again.');
+      } else {
+        setError(error.message || 'An error occurred while creating your account. Please try again.');
+      }
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg p-8 border border-gray-200">
+    <div className="bg-gray-900 rounded-2xl shadow-lg p-8 border border-gray-700">
       {success && needsConfirmation ? (
         <div className="text-center">
           <div className="text-5xl mb-4">✉️</div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-3">Check Your Email</h2>
-          <p className="text-gray-600 mb-4">
-            We've sent a confirmation email to <strong>{email}</strong>
+          <h2 className="text-2xl font-bold text-white mb-3">Check Your Email</h2>
+          <p className="text-gray-300 mb-4">
+            We've sent a confirmation email to <strong className="text-white">{email}</strong>
           </p>
-          <p className="text-sm text-gray-500 mb-6">
+          <p className="text-sm text-gray-400 mb-6">
             Please click the link in the email to confirm your account and complete your registration.
           </p>
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4">
+            <div className="bg-red-900/50 border border-red-700 text-red-200 px-4 py-3 rounded-lg mb-4">
               {error}
             </div>
           )}
@@ -136,7 +146,7 @@ export default function SignupForm() {
             </button>
             <Link
               href="/login"
-              className="block w-full py-3 border-2 border-gray-300 rounded-lg font-semibold hover:border-gray-400 transition-colors text-center"
+              className="block w-full py-3 border-2 border-gray-600 rounded-lg font-semibold hover:border-gray-500 transition-colors text-center text-gray-300 hover:text-white"
             >
               Back to Login
             </Link>
@@ -145,13 +155,13 @@ export default function SignupForm() {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-6">
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+            <div className="bg-red-900/50 border border-red-700 text-red-200 px-4 py-3 rounded-lg">
               {error}
             </div>
           )}
 
         <div>
-          <label htmlFor="fullName" className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor="fullName" className="block text-sm font-medium text-gray-300 mb-2">
             Full Name
           </label>
           <input
@@ -160,13 +170,13 @@ export default function SignupForm() {
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             required
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent"
+            className="w-full px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-tiffany-blue focus:border-transparent bg-gray-800 text-white placeholder:text-gray-500"
             placeholder="John Doe"
           />
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
             Email
           </label>
           <input
@@ -175,13 +185,13 @@ export default function SignupForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent"
-            placeholder="you@example.com"
+            className="w-full px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-tiffany-blue focus:border-transparent bg-gray-800 text-white placeholder:text-gray-500"
+            placeholder="yourname@gmail.com"
           />
         </div>
 
         <div>
-          <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-2">
             Password
           </label>
           <input
@@ -191,10 +201,10 @@ export default function SignupForm() {
             onChange={(e) => setPassword(e.target.value)}
             required
             minLength={6}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-transparent"
+            className="w-full px-4 py-3 border border-gray-600 rounded-lg focus:ring-2 focus:ring-tiffany-blue focus:border-transparent bg-gray-800 text-white placeholder:text-gray-500"
             placeholder="••••••••"
           />
-          <p className="mt-1 text-sm text-gray-500">Must be at least 6 characters</p>
+          <p className="mt-1 text-sm text-gray-400">Must be at least 6 characters</p>
         </div>
 
           <button
@@ -209,7 +219,7 @@ export default function SignupForm() {
 
       {!success && (
         <div className="mt-6 text-center">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-gray-300">
             Already have an account?{' '}
             <Link href="/login" className="text-tiffany-blue font-medium hover:underline">
               Sign in

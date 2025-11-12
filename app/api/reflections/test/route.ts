@@ -1,8 +1,10 @@
 import { generateReflection } from '@/lib/ai/provider';
 import { mapEmotionFromInput, getEmotionConfig } from '@/lib/emotions/config';
+import { createClient } from '@/lib/supabase/server';
+import { createReflection } from '@/lib/db/queries';
 import { NextResponse } from 'next/server';
 
-// Test mode API - doesn't require authentication, doesn't save to database
+// Test mode API - saves reflections for spiritual muscle building
 export async function POST(request: Request) {
   try {
     // Check if any AI provider is configured
@@ -46,17 +48,50 @@ export async function POST(request: Request) {
       christianMode || false
     );
 
-    // Return reflection without saving to database
-    const reflection = {
-      id: 'test-' + Date.now(),
-      emotion: detectedEmotion,
-      user_input: userInput || null,
-      ai_summary: aiSummary,
-      reflection_type: emotionConfig.reflectionType,
-      created_at: new Date().toISOString(),
-    };
+    // Try to save reflection if Supabase is configured
+    let savedReflection = null;
+    
+    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+      try {
+        const supabase = await createClient();
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
 
-    return NextResponse.json({ reflection });
+        if (user) {
+          // User is authenticated, save to database
+          try {
+            savedReflection = await createReflection(
+              user.id,
+              detectedEmotion,
+              userInput || null,
+              aiSummary,
+              emotionConfig.reflectionType
+            );
+          } catch (dbError: any) {
+            console.error('Error saving reflection to database:', dbError);
+            // Fall through to create temporary reflection
+          }
+        }
+      } catch (supabaseError) {
+        console.warn('Supabase error, creating temporary reflection:', supabaseError);
+        // Fall through to create temporary reflection
+      }
+    }
+
+    // If we couldn't save to database, create a temporary reflection
+    if (!savedReflection) {
+      savedReflection = {
+        id: 'temp-' + Date.now(),
+        emotion: detectedEmotion,
+        user_input: userInput || null,
+        ai_summary: aiSummary,
+        reflection_type: emotionConfig.reflectionType,
+        created_at: new Date().toISOString(),
+      };
+    }
+
+    return NextResponse.json({ reflection: savedReflection });
   } catch (error: any) {
     console.error('Error creating test reflection:', error);
     const errorMessage = error.message || 'Failed to create reflection';

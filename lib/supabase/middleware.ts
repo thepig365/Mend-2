@@ -9,7 +9,18 @@ export async function updateSession(request: NextRequest) {
   // Check if Supabase is configured
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
     // If Supabase is not configured, allow access to public routes only
-    const publicRoutes = ['/', '/login', '/signup', '/about', '/how-it-works', '/test'];
+    const publicRoutes = [
+      '/',
+      '/login',
+      '/signup',
+      '/about',
+      '/how-it-works',
+      '/reflect',
+      '/test',
+      '/api/reflections/create',
+      '/api/reflections/test',
+      '/api/content'
+    ];
     const isPublicRoute = publicRoutes.some(route => 
       request.nextUrl.pathname === route || request.nextUrl.pathname.startsWith('/test')
     );

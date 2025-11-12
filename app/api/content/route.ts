@@ -18,7 +18,7 @@ export async function GET(request: Request) {
 
     // Check if Supabase is configured
     if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-      // Return null content if Supabase is not configured (test mode)
+      // Return null content if Supabase is not configured
       return NextResponse.json({ content: null });
     }
 
@@ -31,7 +31,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ content });
   } catch (error: any) {
     console.error('Error fetching content:', error);
-    // Return null instead of error to allow app to continue in test mode
+    // Return null instead of error to allow app to continue
     return NextResponse.json({ content: null });
   }
 }

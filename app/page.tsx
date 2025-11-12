@@ -1,6 +1,10 @@
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
+import ModernButton from '@/components/ui/ModernButton';
+import LinkButton from '@/components/ui/LinkButton';
+import FeatureCard from '@/components/ui/FeatureCard';
+import { ArrowRight, Sparkles, Heart, BookOpen } from 'lucide-react';
 
 export default async function HomePage() {
   let user = null;
@@ -18,137 +22,189 @@ export default async function HomePage() {
         redirect('/dashboard');
       }
     } catch (error) {
-      // If Supabase fails, continue without user (test mode)
-      console.warn('Supabase not available, running in test mode');
+      // If Supabase fails, continue without user
+      console.warn('Supabase not available');
     }
   }
 
   return (
-    <div className="bg-gradient-to-b from-[#F8F6F3] via-white to-[#F8F6F3]">
-        <section className="relative py-32 px-4 overflow-hidden">
-          <div className="container mx-auto max-w-5xl text-center animate-fade-in">
-            <div className="mb-8 inline-block">
-              <div className="w-20 h-20 mx-auto mb-6 rounded-3xl bg-gradient-to-br from-tiffany-blue to-tiffany-light flex items-center justify-center shadow-lg">
-                <span className="text-4xl">🕊️</span>
+    <div className="bg-black min-h-screen">
+      {/* Hero Section - Inspired by Calm/Headspace */}
+      <section className="relative py-20 md:py-32 px-4 overflow-hidden min-h-[90vh] flex items-center">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center animate-fade-in">
+            {/* Logo/Icon */}
+            <div className="mb-8 inline-block animate-float">
+              <div className="w-24 h-24 md:w-32 md:h-32 mx-auto mb-6 rounded-3xl bg-gradient-to-br from-tiffany-blue to-tiffany-light flex items-center justify-center shadow-2xl shadow-tiffany-blue/20">
+                <span className="text-5xl md:text-6xl">🕊️</span>
               </div>
             </div>
-            <h1 className="text-6xl md:text-7xl font-bold mb-6 text-gray-900 tracking-tight leading-tight">
+
+            {/* Headline */}
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 text-white tracking-tight leading-tight">
               Your Path to
               <br />
               <span className="bg-gradient-to-r from-tiffany-blue via-tiffany-light to-tiffany-blue bg-clip-text text-transparent">
                 Emotional Healing
               </span>
             </h1>
-            <p className="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed font-light">
+
+            {/* Subheadline */}
+            <p className="text-xl md:text-2xl lg:text-3xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed font-light">
               An emotional healing ecosystem that unites AI-guided digital
               reflection with real-world art therapy and community connection.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Link
-                href="/test/reflect"
-                className="group px-10 py-5 bg-gradient-to-r from-tiffany-blue to-tiffany-light text-white rounded-2xl font-semibold hover:shadow-2xl hover:shadow-tiffany-blue/25 transition-all duration-300 text-lg transform hover:scale-105"
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+              <LinkButton 
+                href="/reflect"
+                variant="primary" 
+                size="lg"
+                icon={<ArrowRight className="w-5 h-5" />}
+                className="inline-block"
               >
-                Try Reflection (Test Mode)
-                <span className="inline-block ml-2 group-hover:translate-x-1 transition-transform">→</span>
-              </Link>
-              <Link
+                Start Your Journey
+              </LinkButton>
+              <LinkButton 
                 href="/how-it-works"
-                className="px-10 py-5 border-2 border-gray-200 rounded-2xl font-semibold hover:border-tiffany-blue/50 hover:bg-white/80 transition-all duration-300 text-lg text-gray-700 hover:text-tiffany-blue"
+                variant="secondary" 
+                size="lg"
+                className="inline-block"
               >
                 Learn More
-              </Link>
+              </LinkButton>
+            </div>
+
+            {/* Trust Indicators */}
+            <div className="flex flex-wrap justify-center gap-8 text-sm text-gray-200">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-tiffany-blue" />
+                <span className="font-medium text-white">AI-Powered Reflections</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Heart className="w-4 h-4 text-tiffany-blue" />
+                <span className="font-medium text-white">14 Emotion Types</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-tiffany-blue" />
+                <span className="font-medium text-white">Spiritual Support</span>
+              </div>
             </div>
           </div>
-          <div
-            className="absolute inset-0 -z-10"
-            aria-hidden="true"
+        </div>
+
+        {/* Background Decorations */}
+        <div className="absolute inset-0 -z-10" aria-hidden="true">
+          <div className="absolute top-20 left-1/4 w-96 h-96 bg-gradient-to-br from-tiffany-blue/20 to-tiffany-light/10 rounded-full blur-3xl animate-pulse" />
+          <div className="absolute top-40 right-1/4 w-96 h-96 bg-gradient-to-br from-tiffany-light/15 to-tiffany-blue/5 rounded-full blur-3xl animate-pulse [animation-delay:1s]" />
+          <div className="absolute bottom-20 left-1/2 w-80 h-80 bg-gradient-to-br from-tiffany-soft/20 to-transparent rounded-full blur-3xl" />
+        </div>
+      </section>
+
+      {/* Features Section - Inspired by Headspace */}
+      <section className="py-24 px-4 bg-gray-900">
+        <div className="container mx-auto max-w-7xl">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white tracking-tight">
+              How Mend Works
+            </h2>
+            <p className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">
+              A simple, beautiful way to support your emotional wellbeing
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <FeatureCard
+              icon="🕊️"
+              title="Emotion Intelligence"
+              description="AI-powered emotional understanding that personalizes your reflection experience based on your unique feelings and 14 distinct emotion types."
+              gradient="from-blue-100 to-blue-50"
+              delay={0}
+            />
+            <FeatureCard
+              icon="🎨"
+              title="Art Therapy"
+              description="Connect with real-world art therapy resources and creative expression tools to complement your digital healing journey."
+              gradient="from-purple-100 to-purple-50"
+              delay={0.1}
+            />
+            <FeatureCard
+              icon="🤝"
+              title="Community Connection"
+              description="Join a supportive community of individuals on similar healing journeys, sharing experiences and encouragement."
+              gradient="from-pink-100 to-pink-50"
+              delay={0.2}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Emotion Types Preview */}
+      <section className="py-24 px-4 bg-black">
+        <div className="container mx-auto max-w-7xl">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white tracking-tight">
+              Understanding Your Emotions
+            </h2>
+            <p className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">
+              Mend recognizes 14 distinct negative emotions, ranked from light to heavy, 
+              providing targeted support for each stage of your healing journey.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 max-w-6xl mx-auto">
+            {[
+              { emoji: '😞', label: 'Disappointment', color: 'from-gray-100 to-gray-50' },
+              { emoji: '😔', label: 'Regret', color: 'from-purple-100 to-purple-50' },
+              { emoji: '😰', label: 'Anxiety', color: 'from-blue-100 to-blue-50' },
+              { emoji: '😨', label: 'Fear', color: 'from-indigo-100 to-indigo-50' },
+              { emoji: '💔', label: 'Sadness', color: 'from-slate-100 to-slate-50' },
+              { emoji: '🔥', label: 'Anger', color: 'from-red-100 to-red-50' },
+              { emoji: '💧', label: 'Grief', color: 'from-indigo-100 to-indigo-50' },
+            ].map((emotion, index) => (
+              <div
+                key={emotion.label}
+                className="modern-card p-4 text-center group cursor-pointer animate-scale-in"
+                style={{ animationDelay: `${index * 50}ms` }}
+              >
+                <div className={`w-16 h-16 mx-auto mb-3 rounded-xl bg-gradient-to-br ${emotion.color} flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300`}>
+                  {emotion.emoji}
+                </div>
+                <p className="text-sm font-semibold text-white">{emotion.label}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <LinkButton href="/how-it-works" variant="outline" size="md" className="inline-block">
+              Explore All Emotions
+              <ArrowRight className="w-4 h-4" />
+            </LinkButton>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 px-4 bg-gray-900">
+        <div className="container mx-auto max-w-4xl text-center">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
+            Ready to Begin Your Healing Journey?
+          </h2>
+          <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+            Start with a free reflection session and discover how Mend can support your emotional wellbeing.
+          </p>
+          <LinkButton
+            href="/reflect"
+            variant="primary"
+            size="lg"
+            icon={<ArrowRight className="w-5 h-5" />}
+            className="inline-block"
           >
-            <div className="absolute top-20 left-1/4 w-96 h-96 bg-gradient-to-br from-tiffany-blue/20 to-tiffany-light/10 rounded-full blur-3xl animate-pulse" />
-            <div className="absolute top-40 right-1/4 w-96 h-96 bg-gradient-to-br from-tiffany-light/15 to-tiffany-blue/5 rounded-full blur-3xl animate-pulse [animation-delay:1s]" />
-            <div className="absolute bottom-20 left-1/2 w-80 h-80 bg-gradient-to-br from-tiffany-soft/20 to-transparent rounded-full blur-3xl" />
-          </div>
-        </section>
-
-        <section className="py-24 px-4 bg-white">
-          <div className="container mx-auto max-w-7xl">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 tracking-tight">
-                How Mend Works
-              </h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                A simple, beautiful way to support your emotional wellbeing
-              </p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-8">
-              <div className="modern-card p-10 group cursor-pointer">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <span className="text-3xl">🕊️</span>
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-gray-900">
-                  Emotion Intelligence
-                </h3>
-                <p className="text-gray-600 leading-relaxed text-lg">
-                  AI-powered emotional understanding that personalizes your
-                  reflection experience based on your unique feelings.
-                </p>
-              </div>
-              <div className="modern-card p-10 group cursor-pointer">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-100 to-purple-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <span className="text-3xl">🎨</span>
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-gray-900">
-                  Art Therapy
-                </h3>
-                <p className="text-gray-600 leading-relaxed text-lg">
-                  Connect with Bayview Hub for art therapy workshops, gallery
-                  exhibitions, and creative expression.
-                </p>
-              </div>
-              <div className="modern-card p-10 group cursor-pointer">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-100 to-green-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <span className="text-3xl">🌿</span>
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-gray-900">
-                  Community
-                </h3>
-                <p className="text-gray-600 leading-relaxed text-lg">
-                  Join healing gardens, support groups, and local meetups to
-                  build meaningful connections.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="py-24 px-4 bg-gradient-to-b from-white via-tiffany-soft/20 to-white">
-          <div className="container mx-auto max-w-4xl text-center">
-            <div className="modern-card p-12 md:p-16">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900 tracking-tight">
-                Bridge Digital Reflection with Physical Connection
-              </h2>
-              <p className="text-xl text-gray-600 mb-10 leading-relaxed max-w-2xl mx-auto">
-                Mend is more than an app — it's a pathway back to connection.
-                Start your journey online, then join us at Bayview Hub for
-                in-person healing experiences.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link
-                  href="/test/reflect"
-                  className="inline-block px-10 py-5 bg-gradient-to-r from-tiffany-blue to-tiffany-light text-white rounded-2xl font-semibold hover:shadow-2xl hover:shadow-tiffany-blue/25 transition-all duration-300 text-lg transform hover:scale-105"
-                >
-                  Try Reflection
-                </Link>
-                <Link
-                  href="/test/mood"
-                  className="inline-block px-10 py-5 border-2 border-tiffany-blue/30 rounded-2xl font-semibold hover:border-tiffany-blue/50 hover:bg-tiffany-soft/50 transition-all duration-300 text-lg text-tiffany-blue"
-                >
-                  Try Mood Tracking
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+            Start Your First Reflection
+          </LinkButton>
+        </div>
+      </section>
     </div>
   );
 }
-

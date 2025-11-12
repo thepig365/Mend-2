@@ -24,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${merriweather.variable} font-sans bg-[#F8F6F3]`}>
+      <body className={`${inter.variable} ${merriweather.variable} font-sans bg-black`}>
         <ToastProvider>
           <Navigation />
           <main className="min-h-screen">{children}</main>

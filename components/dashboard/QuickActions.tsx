@@ -12,10 +12,10 @@ export default function QuickActions() {
             <span className="text-3xl">✍️</span>
           </div>
           <div className="flex-1">
-            <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-tiffany-blue transition-colors">
+            <h3 className="text-xl font-bold text-white mb-2 group-hover:text-tiffany-blue transition-colors">
               New Reflection
             </h3>
-            <p className="text-gray-600 leading-relaxed">
+            <p className="text-gray-300 leading-relaxed">
               Start a new reflection session and receive AI-guided insights
             </p>
           </div>
@@ -34,10 +34,10 @@ export default function QuickActions() {
             <span className="text-3xl">📊</span>
           </div>
           <div className="flex-1">
-            <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors">
+            <h3 className="text-xl font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">
               Track Mood
             </h3>
-            <p className="text-gray-600 leading-relaxed">
+            <p className="text-gray-300 leading-relaxed">
               Log how you're feeling today and track patterns over time
             </p>
           </div>

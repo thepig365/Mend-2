@@ -23,7 +23,7 @@ export default function Navigation() {
     );
 
     if (!hasSupabase) {
-      // Supabase not configured, run in test mode
+      // Supabase not configured, continue without authentication
       if (mounted) {
         setUser(null);
         setLoading(false);
@@ -88,12 +88,12 @@ export default function Navigation() {
 
   if (loading) {
     return (
-      <header className="sticky top-0 z-50 backdrop-blur-md bg-[#F8F6F3]/98 border-b border-gray-200/50">
+      <header className="sticky top-0 z-50 backdrop-blur-md bg-black/98 border-b border-gray-700/50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="text-2xl font-bold text-tiffany-blue tracking-tight">
             Mend
           </Link>
-          <div className="w-32 h-8 bg-gray-200 animate-pulse rounded"></div>
+          <div className="w-32 h-8 bg-gray-700 animate-pulse rounded"></div>
         </div>
       </header>
     );
@@ -102,7 +102,7 @@ export default function Navigation() {
   if (user) {
     // Authenticated navigation
     return (
-      <header className="sticky top-0 z-50 backdrop-blur-md bg-[#F8F6F3]/98 border-b border-gray-200/50">
+      <header className="sticky top-0 z-50 backdrop-blur-md bg-black/98 border-b border-gray-700/50">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <Link
@@ -117,7 +117,7 @@ export default function Navigation() {
                 className={`font-medium transition-colors ${
                   isActive('/dashboard')
                     ? 'text-tiffany-blue'
-                    : 'text-muted hover:text-tiffany-blue'
+                    : 'text-gray-300 hover:text-tiffany-blue'
                 }`}
               >
                 Dashboard
@@ -127,7 +127,7 @@ export default function Navigation() {
                 className={`font-medium transition-colors ${
                   isActive('/dashboard/reflect')
                     ? 'text-tiffany-blue'
-                    : 'text-muted hover:text-tiffany-blue'
+                    : 'text-gray-300 hover:text-tiffany-blue'
                 }`}
               >
                 Reflect
@@ -137,7 +137,7 @@ export default function Navigation() {
                 className={`font-medium transition-colors ${
                   isActive('/dashboard/mood')
                     ? 'text-tiffany-blue'
-                    : 'text-muted hover:text-tiffany-blue'
+                    : 'text-gray-300 hover:text-tiffany-blue'
                 }`}
               >
                 Mood
@@ -147,7 +147,7 @@ export default function Navigation() {
                 className={`font-medium transition-colors ${
                   pathname?.startsWith('/dashboard/library')
                     ? 'text-tiffany-blue'
-                    : 'text-muted hover:text-tiffany-blue'
+                    : 'text-gray-300 hover:text-tiffany-blue'
                 }`}
               >
                 Library
@@ -155,7 +155,7 @@ export default function Navigation() {
             </nav>
             <button
               onClick={handleLogout}
-              className="text-muted hover:text-tiffany-blue font-medium transition-colors"
+              className="text-gray-300 hover:text-tiffany-blue font-medium transition-colors"
             >
               Logout
             </button>
@@ -167,7 +167,7 @@ export default function Navigation() {
 
   // Unauthenticated navigation
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-[#F8F6F3]/98 border-b border-gray-200/50">
+    <header className="sticky top-0 z-50 backdrop-blur-md bg-black/98 border-b border-gray-700/50">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <Link
@@ -178,24 +178,14 @@ export default function Navigation() {
           </Link>
           <nav className="hidden md:flex items-center gap-8 absolute left-1/2 transform -translate-x-1/2">
             <Link
-              href="/test/reflect"
+              href="/reflect"
               className={`font-medium transition-colors ${
-                isActive('/test/reflect')
+                isActive('/reflect')
                   ? 'text-tiffany-blue'
                   : 'text-muted hover:text-tiffany-blue'
               }`}
             >
-              Test Reflection
-            </Link>
-            <Link
-              href="/test/mood"
-              className={`font-medium transition-colors ${
-                isActive('/test/mood')
-                  ? 'text-tiffany-blue'
-                  : 'text-muted hover:text-tiffany-blue'
-              }`}
-            >
-              Test Mood
+              Journal
             </Link>
             <Link
               href="/about"
