@@ -1,0 +1,14 @@
+# Copy and paste these commands into your terminal:
+
+# Step 1: Load nvm and install Node.js
+source ~/.zshrc && nvm install --lts && nvm use --lts
+
+# Step 2: Verify Node.js is installed
+node --version && npm --version
+
+# Step 3: Navigate to Mend directory and install dependencies
+cd /Users/leonzhmac/Mend && npm install
+
+# Step 4: (Optional) Run the setup script instead
+# cd /Users/leonzhmac/Mend && ./setup.sh
+
