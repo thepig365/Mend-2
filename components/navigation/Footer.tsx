@@ -3,22 +3,22 @@ import Link from 'next/link';
 export default function Footer() {
   return (
     <footer className="border-t border-gray-700 bg-black">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid md:grid-cols-4 gap-8 mb-8">
-          <div>
-            <h3 className="text-lg font-bold text-white mb-4">Mend</h3>
+      <div className="container mx-auto px-4 py-16 flex flex-col items-center gap-12">
+        <div className="w-full max-w-5xl grid sm:grid-cols-2 lg:grid-cols-4 gap-10 text-center">
+          <div className="space-y-3">
+            <h3 className="text-lg font-bold text-white tracking-wide uppercase">Mend</h3>
             <p className="text-sm text-gray-300 leading-relaxed">
               An emotional healing ecosystem that unites AI-guided digital reflection
               with real-world art therapy and community connection.
             </p>
           </div>
-          <div>
-            <h4 className="text-sm font-semibold text-white mb-4">Platform</h4>
-            <ul className="space-y-2 text-sm">
+          <div className="space-y-3">
+            <h4 className="text-sm font-semibold text-white tracking-wide uppercase">Platform</h4>
+            <ul className="space-y-2 text-sm text-gray-300">
               <li>
                 <Link
                   href="/dashboard"
-                  className="text-gray-300 hover:text-tiffany-blue transition-colors"
+                  className="hover:text-tiffany-blue transition-colors"
                 >
                   Dashboard
                 </Link>
@@ -26,7 +26,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/about"
-                  className="text-gray-300 hover:text-tiffany-blue transition-colors"
+                  className="hover:text-tiffany-blue transition-colors"
                 >
                   About Us
                 </Link>
@@ -34,20 +34,20 @@ export default function Footer() {
               <li>
                 <Link
                   href="/contact"
-                  className="text-gray-300 hover:text-tiffany-blue transition-colors"
+                  className="hover:text-tiffany-blue transition-colors"
                 >
                   Contact
                 </Link>
               </li>
             </ul>
           </div>
-          <div>
-            <h4 className="text-sm font-semibold text-white mb-4">Resources</h4>
-            <ul className="space-y-2 text-sm">
+          <div className="space-y-3">
+            <h4 className="text-sm font-semibold text-white tracking-wide uppercase">Resources</h4>
+            <ul className="space-y-2 text-sm text-gray-300">
               <li>
                 <Link
                   href="/privacy"
-                  className="text-gray-300 hover:text-tiffany-blue transition-colors"
+                  className="hover:text-tiffany-blue transition-colors"
                 >
                   Privacy Policy
                 </Link>
@@ -55,7 +55,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/terms"
-                  className="text-gray-300 hover:text-tiffany-blue transition-colors"
+                  className="hover:text-tiffany-blue transition-colors"
                 >
                   Terms of Service
                 </Link>
@@ -63,25 +63,25 @@ export default function Footer() {
               <li>
                 <Link
                   href="/help"
-                  className="text-gray-300 hover:text-tiffany-blue transition-colors"
+                  className="hover:text-tiffany-blue transition-colors"
                 >
                   Help Center
                 </Link>
               </li>
             </ul>
           </div>
-          <div>
-            <h4 className="text-sm font-semibold text-white mb-4">Connect</h4>
-            <ul className="space-y-2 text-sm">
+          <div className="space-y-3">
+            <h4 className="text-sm font-semibold text-white tracking-wide uppercase">Connect</h4>
+            <ul className="space-y-2 text-sm text-gray-300">
               <li>
                 <a
                   href="mailto:support@mend.com"
-                  className="text-gray-300 hover:text-tiffany-blue transition-colors"
+                  className="hover:text-tiffany-blue transition-colors"
                 >
                   support@mend.com
                 </a>
               </li>
-              <li className="text-gray-300">
+              <li>
                 Bayview Hub
                 <br />
                 Mornington Peninsula
@@ -91,9 +91,11 @@ export default function Footer() {
         </div>
 
         {/* Disclaimer Section - Centered */}
-        <div className="border-t border-gray-700 pt-10 mt-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <h4 className="text-lg font-bold text-white mb-6">Important Disclaimer</h4>
+        <div className="border-t border-gray-700 pt-10 w-full">
+          <div className="max-w-4xl mx-auto text-center space-y-6">
+            <h4 className="text-lg font-bold text-white tracking-wide uppercase">
+              Important Disclaimer
+            </h4>
             <div className="text-sm text-gray-300 leading-relaxed space-y-4">
               <p>
                 <strong className="text-white">Mend is not a substitute for professional mental health care.</strong> This platform is designed to support emotional healing and self-reflection through AI-guided digital reflection, but it does not provide medical diagnosis, treatment, or professional therapy services. The AI-generated reflections, content, and tools provided are for informational and supportive purposes only.
@@ -114,11 +116,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-gray-700 pt-6 mt-6 flex flex-col md:flex-row justify-between items-center text-sm text-gray-300">
-          <div>
+        <div className="border-t border-gray-700 pt-6 w-full flex flex-col md:flex-row justify-between items-center text-sm text-gray-400 gap-4">
+          <div className="text-center md:text-left">
             © {new Date().getFullYear()} Mend. All rights reserved.
           </div>
-          <div className="flex gap-6 mt-4 md:mt-0">
+          <div className="flex gap-6 flex-wrap justify-center">
             <Link
               href="/privacy"
               className="hover:text-tiffany-blue transition-colors"

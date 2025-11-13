@@ -23,6 +23,13 @@ export interface EmotionConfig {
   description: string;
 }
 
+export interface VoiceEmotionHints {
+  primaryEmotion: Emotion | null;
+  intensity: number; // 0-1 scale
+  vocalCues: string[];
+  summary: string;
+}
+
 export interface Reflection {
   id: string;
   userId: string;
@@ -30,8 +37,8 @@ export interface Reflection {
   userInput: string | null;
   aiSummary: string;
   reflectionType: string;
-  createdAt: string;
-  updatedAt: string;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface MoodEntry {
@@ -40,7 +47,7 @@ export interface MoodEntry {
   emotion: Emotion;
   intensity: number;
   notes: string | null;
-  createdAt: string;
+  created_at: string;
 }
 
 export interface ContentItem {

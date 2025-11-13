@@ -1,16 +1,34 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { EMOTIONS, EMOTION_CONFIG, mapEmotionFromInput } from '@/lib/emotions/config';
-import { Emotion } from '@/types';
+import { Emotion, VoiceEmotionHints } from '@/types';
 import ContentCard from './ContentCard';
 import EnhancedReflection from './EnhancedReflection';
+import VoiceJournalRecorder from './VoiceJournalRecorder';
+import { createClient } from '@/lib/supabase/client';
 
 interface ReflectionFormProps {
+  isAuthenticated?: boolean;
 }
 
-export default function ReflectionForm({}: ReflectionFormProps) {
+const VOCAL_CUE_LABELS: Record<string, string> = {
+  trembling_voice: 'Trembling voice',
+  sobbing: 'Sobbing',
+  crying: 'Crying',
+  tearful: 'Tearful pauses',
+  quiet: 'Quiet, hesitant',
+  raised_voice: 'Raised voice',
+  yelling: 'Yelling or shouting',
+  bitterness: 'Bitter edge',
+  despair_wail: 'Despairing wail',
+  howl: 'Howling grief',
+  shaky_breath: 'Shaky breathing',
+  whispered: 'Shaken whisper',
+};
+
+export default function ReflectionForm({ isAuthenticated = false }: ReflectionFormProps) {
   const [userInput, setUserInput] = useState('');
   const [selectedEmotion, setSelectedEmotion] = useState<Emotion | null>(null);
   const [christianMode, setChristianMode] = useState(false);
@@ -18,7 +36,46 @@ export default function ReflectionForm({}: ReflectionFormProps) {
   const [error, setError] = useState<string | null>(null);
   const [reflection, setReflection] = useState<any>(null);
   const [content, setContent] = useState<any>(null);
+  const [voiceInsights, setVoiceInsights] = useState<VoiceEmotionHints | null>(null);
+  const [canRecord, setCanRecord] = useState<boolean>(isAuthenticated);
   const router = useRouter();
+
+  useEffect(() => {
+    const supabase = createClient();
+
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) {
+        setCanRecord(true);
+      }
+    });
+
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      setCanRecord(!!session);
+    });
+
+    return () => {
+      data.subscription.unsubscribe();
+    };
+  }, []);
+
+  const handleTranscript = (payload: { transcript: string; analysis?: VoiceEmotionHints }) => {
+    const transcript = payload.transcript?.trim();
+    if (!transcript) return;
+
+    setUserInput((prev) => {
+      if (!prev) return transcript;
+      return `${prev.trim()}\n\n${transcript}`;
+    });
+
+    if (payload.analysis) {
+      setVoiceInsights(payload.analysis);
+      if (payload.analysis.primaryEmotion && EMOTIONS.includes(payload.analysis.primaryEmotion)) {
+        setSelectedEmotion(payload.analysis.primaryEmotion);
+      }
+    }
+
+    setError(null);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,6 +95,7 @@ export default function ReflectionForm({}: ReflectionFormProps) {
           userInput: userInput || null,
           emotion,
           christianMode,
+          emotionHints: voiceInsights,
         }),
       });
 
@@ -76,6 +134,7 @@ export default function ReflectionForm({}: ReflectionFormProps) {
       setReflection(data.reflection);
       setUserInput('');
       setSelectedEmotion(null);
+      setVoiceInsights(null);
 
       // Fetch content (non-blocking, don't fail if this fails)
       try {
@@ -102,11 +161,40 @@ export default function ReflectionForm({}: ReflectionFormProps) {
   };
 
   return (
-    <div className="space-y-6">
-      <form onSubmit={handleSubmit} className="bg-gray-900 rounded-xl p-6 border border-gray-700 shadow-sm">
+    <div className="w-full max-w-3xl mx-auto space-y-6">
+      <VoiceJournalRecorder onTranscript={handleTranscript} canRecord={canRecord} />
+
+      {voiceInsights && (
+        <div className="bg-gray-900/70 border border-gray-700 rounded-2xl p-5 text-left">
+          <h4 className="text-sm font-semibold text-tiffany-light uppercase tracking-wider mb-2">
+            What Mend Heard in Your Voice
+          </h4>
+          <p className="text-sm text-gray-300 mb-3">{voiceInsights.summary || 'Your tone carried important emotional cues.'}</p>
+          <div className="flex flex-wrap gap-2">
+            {voiceInsights.primaryEmotion && (
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tiffany-blue/10 border border-tiffany-blue/40 text-sm text-tiffany-light">
+                Primary emotion sensed: <strong>{EMOTION_CONFIG[voiceInsights.primaryEmotion].label}</strong>
+              </span>
+            )}
+            {voiceInsights.vocalCues.map((cue) => (
+              <span
+                key={cue}
+                className="inline-flex items-center px-2.5 py-1 rounded-full bg-gray-800 text-xs text-gray-200 border border-gray-700"
+              >
+                {VOCAL_CUE_LABELS[cue] || cue}
+              </span>
+            ))}
+            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-gray-800 text-xs text-gray-400 border border-gray-700">
+              Intensity {Math.round((voiceInsights.intensity || 0) * 100)}%
+            </span>
+          </div>
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="bg-gray-900 rounded-2xl p-8 border border-gray-700 shadow-xl">
         <div className="space-y-6">
           <div>
-            <label className="block text-lg font-semibold text-white mb-3">
+            <label className="block text-lg font-semibold text-white mb-3 text-center md:text-left">
               Journaling my emotions to build my spiritual muscles
             </label>
             <div className="relative">
@@ -179,34 +267,32 @@ export default function ReflectionForm({}: ReflectionFormProps) {
           </div>
 
           {error && (
-            <div className="bg-red-900/50 border border-red-700 text-red-200 px-4 py-3 rounded-lg">
+            <div className="bg-red-900/50 border border-red-700 text-red-200 px-4 py-3 rounded-lg text-center">
               {error}
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={loading || (!userInput.trim() && !selectedEmotion)}
-            onClick={(e) => {
-              console.log('Submit button clicked', { userInput, selectedEmotion, loading });
-              if (!userInput.trim() && !selectedEmotion) {
-                e.preventDefault();
-                setError('Please enter some text in the journaling area or select an emotion to generate a reflection.');
-                return;
-              }
-            }}
-            onMouseDown={(e) => {
-              console.log('Mouse down on submit button');
-            }}
-            className="w-full py-3 bg-tiffany-blue text-white rounded-lg font-semibold hover:bg-tiffany-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-          >
-            {loading ? 'Generating reflection...' : 'Generate Reflection'}
-          </button>
-          {!userInput.trim() && !selectedEmotion && (
-            <p className="text-sm text-gray-400 text-center mt-2">
-              Enter text above or select an emotion to enable
-            </p>
-          )}
+          <div className="flex flex-col items-center gap-2 pt-2">
+            <button
+              type="submit"
+              disabled={loading || (!userInput.trim() && !selectedEmotion)}
+              onClick={(e) => {
+                if (!userInput.trim() && !selectedEmotion) {
+                  e.preventDefault();
+                  setError('Please enter some text in the journaling area or select an emotion to generate a reflection.');
+                  return;
+                }
+              }}
+              className="min-w-[220px] px-10 py-3 bg-tiffany-blue text-white rounded-full font-semibold tracking-wide hover:bg-tiffany-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-tiffany-blue/30"
+            >
+              {loading ? 'Generating reflection...' : 'Generate Reflection'}
+            </button>
+            {!userInput.trim() && !selectedEmotion && (
+              <p className="text-sm text-gray-400 text-center">
+                Enter text above or select an emotion to enable
+              </p>
+            )}
+          </div>
         </div>
       </form>
 
@@ -219,7 +305,7 @@ export default function ReflectionForm({}: ReflectionFormProps) {
           
           {content && <ContentCard content={content} />}
 
-          <div className="flex gap-4">
+          <div className="flex flex-wrap justify-center gap-4">
             <button
               onClick={() => router.push('/dashboard/library')}
               className="px-4 py-2 bg-tiffany-blue text-white rounded-lg font-medium hover:bg-tiffany-dark transition-colors"
@@ -232,6 +318,7 @@ export default function ReflectionForm({}: ReflectionFormProps) {
                 setContent(null);
                 setUserInput('');
                 setSelectedEmotion(null);
+                setVoiceInsights(null);
               }}
               className="px-4 py-2 border border-gray-600 rounded-lg font-medium hover:bg-gray-800 transition-colors text-gray-300 hover:text-white"
             >

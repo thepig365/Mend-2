@@ -84,16 +84,48 @@ export default function Navigation() {
     router.refresh();
   };
 
-  const isActive = (path: string) => pathname === path;
+  const navItems: Array<{
+    href: string;
+    label: string;
+    match: (path: string) => boolean;
+  }> = [
+    { href: '/dashboard', label: 'Dashboard', match: (path) => path === '/dashboard' },
+    { href: '/dashboard/reflect', label: 'Reflect', match: (path) => path.startsWith('/dashboard/reflect') },
+    { href: '/dashboard/mood', label: 'Mood', match: (path) => path.startsWith('/dashboard/mood') },
+    { href: '/dashboard/library', label: 'Library', match: (path) => path.startsWith('/dashboard/library') },
+    { href: '/reflect', label: 'Journal', match: (path) => path === '/reflect' },
+    { href: '/about', label: 'About', match: (path) => path.startsWith('/about') },
+  ];
+
+  const renderNavLinks = () =>
+    navItems.map(({ href, label, match }) => {
+      const isActive = match(pathname);
+      return (
+        <Link
+          key={href}
+          href={href}
+          className={`relative px-1 text-sm font-semibold tracking-wide uppercase transition-colors duration-200 ${
+            isActive
+              ? 'text-tiffany-blue after:absolute after:left-0 after:-bottom-2 after:h-0.5 after:w-full after:rounded-full after:bg-tiffany-blue'
+              : 'text-gray-300 hover:text-tiffany-blue'
+          }`}
+        >
+          {label}
+        </Link>
+      );
+    });
 
   if (loading) {
     return (
       <header className="sticky top-0 z-50 backdrop-blur-md bg-black/98 border-b border-gray-700/50">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+        <div className="container mx-auto px-4 py-4 flex items-center gap-6">
           <Link href="/" className="text-2xl font-bold text-tiffany-blue tracking-tight">
             Mend
           </Link>
-          <div className="w-32 h-8 bg-gray-700 animate-pulse rounded"></div>
+          <div className="hidden md:flex items-center gap-6 mx-auto">
+            <div className="w-[480px] h-4 bg-gray-700/60 animate-pulse rounded-full" />
+          </div>
+          <div className="h-9 w-24 bg-gray-700/70 animate-pulse rounded-full" />
         </div>
       </header>
     );
@@ -103,63 +135,22 @@ export default function Navigation() {
     // Authenticated navigation
     return (
       <header className="sticky top-0 z-50 backdrop-blur-md bg-black/98 border-b border-gray-700/50">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <Link
-              href="/dashboard"
-              className="text-2xl font-bold text-tiffany-blue tracking-tight hover:text-tiffany-dark transition-colors"
-            >
-              Mend
-            </Link>
-            <nav className="hidden md:flex items-center gap-8 absolute left-1/2 transform -translate-x-1/2">
-              <Link
-                href="/dashboard"
-                className={`font-medium transition-colors ${
-                  isActive('/dashboard')
-                    ? 'text-tiffany-blue'
-                    : 'text-gray-300 hover:text-tiffany-blue'
-                }`}
-              >
-                Dashboard
-              </Link>
-              <Link
-                href="/dashboard/reflect"
-                className={`font-medium transition-colors ${
-                  isActive('/dashboard/reflect')
-                    ? 'text-tiffany-blue'
-                    : 'text-gray-300 hover:text-tiffany-blue'
-                }`}
-              >
-                Reflect
-              </Link>
-              <Link
-                href="/dashboard/mood"
-                className={`font-medium transition-colors ${
-                  isActive('/dashboard/mood')
-                    ? 'text-tiffany-blue'
-                    : 'text-gray-300 hover:text-tiffany-blue'
-                }`}
-              >
-                Mood
-              </Link>
-              <Link
-                href="/dashboard/library"
-                className={`font-medium transition-colors ${
-                  pathname?.startsWith('/dashboard/library')
-                    ? 'text-tiffany-blue'
-                    : 'text-gray-300 hover:text-tiffany-blue'
-                }`}
-              >
-                Library
-              </Link>
-            </nav>
-            <button
-              onClick={handleLogout}
-              className="text-gray-300 hover:text-tiffany-blue font-medium transition-colors"
-            >
-              Logout
-            </button>
-          </div>
+        <div className="container mx-auto px-4 py-4 flex items-center gap-6">
+          <Link
+            href="/dashboard"
+            className="text-2xl font-bold text-tiffany-blue tracking-tight hover:text-tiffany-dark transition-colors"
+          >
+            Mend
+          </Link>
+          <nav className="hidden md:flex items-center gap-6 mx-auto">
+            {renderNavLinks()}
+          </nav>
+          <button
+            onClick={handleLogout}
+            className="px-4 py-2 rounded-full bg-gray-800/80 border border-gray-700 text-sm font-semibold text-gray-200 hover:bg-gray-800 hover:text-white transition-colors"
+          >
+            Logout
+          </button>
         </div>
       </header>
     );
@@ -168,43 +159,22 @@ export default function Navigation() {
   // Unauthenticated navigation
   return (
     <header className="sticky top-0 z-50 backdrop-blur-md bg-black/98 border-b border-gray-700/50">
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          <Link
-            href="/"
-            className="text-2xl font-bold text-tiffany-blue tracking-tight hover:text-tiffany-dark transition-colors"
-          >
-            Mend
-          </Link>
-          <nav className="hidden md:flex items-center gap-8 absolute left-1/2 transform -translate-x-1/2">
-            <Link
-              href="/reflect"
-              className={`font-medium transition-colors ${
-                isActive('/reflect')
-                  ? 'text-tiffany-blue'
-                  : 'text-muted hover:text-tiffany-blue'
-              }`}
-            >
-              Journal
-            </Link>
-            <Link
-              href="/about"
-              className={`font-medium transition-colors ${
-                isActive('/about')
-                  ? 'text-tiffany-blue'
-                  : 'text-muted hover:text-tiffany-blue'
-              }`}
-            >
-              About
-            </Link>
-          </nav>
-          <Link
-            href="/signup"
-            className="px-4 py-2 bg-tiffany-blue text-white rounded-full font-medium hover:bg-tiffany-dark transition-colors shadow-sm hover:shadow-md"
-          >
-            Get Started
-          </Link>
-        </div>
+      <div className="container mx-auto px-4 py-4 flex items-center gap-6">
+        <Link
+          href="/"
+          className="text-2xl font-bold text-tiffany-blue tracking-tight hover:text-tiffany-dark transition-colors"
+        >
+          Mend
+        </Link>
+        <nav className="hidden md:flex items-center gap-6 mx-auto">
+          {renderNavLinks()}
+        </nav>
+        <Link
+          href="/signup"
+          className="px-5 py-2 bg-tiffany-blue text-white rounded-full text-sm font-semibold tracking-wide uppercase hover:bg-tiffany-dark transition-colors shadow-sm hover:shadow-md"
+        >
+          Get Started
+        </Link>
       </div>
     </header>
   );

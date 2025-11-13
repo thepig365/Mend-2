@@ -199,13 +199,6 @@ Provide EXACTLY 3 paragraphs with clear headings:
   // Add instructions for additional resources
   prompt += `\n\nAfter your 3 paragraphs, provide these additional resources in a clear, separated format:
 
-**Music to Listen**
-List 2-3 specific songs with artist names that would be helpful for this emotion. Each song should be on a new line, formatted exactly as: "Song Title" by Artist Name
-Example:
-"Song Title 1" by Artist Name 1
-"Song Title 2" by Artist Name 2
-"Song Title 3" by Artist Name 3
-
 **Great Thinkers Quote**
 Include ONE inspiring quote from a novelist, poet, philosopher, writer, or great thinker. Format exactly as: "Quote text" - Author Name (their profession/type: Novelist/Poet/Philosopher/Writer)
 Example: "The only way out is through." - Robert Frost (Poet)

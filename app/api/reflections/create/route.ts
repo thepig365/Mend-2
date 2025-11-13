@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server';
 import { generateReflection } from '@/lib/ai/provider';
 import { createReflection } from '@/lib/db/queries';
 import { mapEmotionFromInput, getEmotionConfig } from '@/lib/emotions/config';
+import { Emotion, VoiceEmotionHints } from '@/types';
 import { NextResponse } from 'next/server';
 
 export async function POST(request: Request) {
@@ -15,16 +16,24 @@ export async function POST(request: Request) {
     const supabaseConfigured = !!(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 
     const body = await request.json();
-    const { userInput, emotion, christianMode } = body;
+    const { userInput, emotion, christianMode, emotionHints } = body as {
+      userInput?: string | null;
+      emotion?: Emotion | null;
+      christianMode?: boolean;
+      emotionHints?: VoiceEmotionHints | null;
+    };
 
-    if (!userInput && !emotion) {
+    if (!userInput && !emotion && !(emotionHints?.primaryEmotion)) {
       return NextResponse.json(
         { error: 'Either userInput or emotion is required' },
         { status: 400 }
       );
     }
 
-    const detectedEmotion = emotion || mapEmotionFromInput(userInput);
+    const detectedEmotion =
+      emotionHints?.primaryEmotion ||
+      emotion ||
+      mapEmotionFromInput(userInput || '');
     const emotionConfig = getEmotionConfig(detectedEmotion);
 
     // Get user's Christian mode preference if authenticated
@@ -45,7 +54,8 @@ export async function POST(request: Request) {
     const aiSummary = await generateReflection(
       detectedEmotion,
       userInput || null,
-      useChristianMode
+      useChristianMode,
+      emotionHints || null
     );
 
     // Try to save reflection if user is authenticated and Supabase is configured

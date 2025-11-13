@@ -4,6 +4,7 @@ import './globals.css';
 import Navigation from '@/components/navigation/Navigation';
 import Footer from '@/components/navigation/Footer';
 import ToastProvider from '@/components/providers/ToastProvider';
+import SupabaseAuthListener from '@/components/providers/SupabaseAuthListener';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const merriweather = Merriweather({
@@ -26,6 +27,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.variable} ${merriweather.variable} font-sans bg-black`}>
         <ToastProvider>
+          <SupabaseAuthListener />
           <Navigation />
           <main className="min-h-screen">{children}</main>
           <Footer />

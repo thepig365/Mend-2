@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { validateEmail, validatePassword } from '@/lib/validation';
+import type { Session } from '@supabase/supabase-js';
 
 export default function LoginForm() {
   const [isSignUp, setIsSignUp] = useState(false);
@@ -12,17 +13,30 @@ export default function LoginForm() {
   const [fullName, setFullName] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const router = useRouter();
+  const searchParams = useSearchParams();
   const supabase = createClient();
+
+  const redirectTo = searchParams.get('redirect') || '/dashboard';
+
+  const syncSessionWithServer = async (session: Session | null) => {
+    if (!session) return;
+    await fetch('/api/auth/callback', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ event: 'SIGNED_IN', session }),
+    }).catch((error) => {
+      console.warn('Failed to sync session with server:', error);
+    });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
 
-    // Note: We'll let Supabase handle the error if not configured
-
-    // Validate email
     if (!validateEmail(email)) {
       setError('Please enter a valid email address');
       setLoading(false);
@@ -31,7 +45,6 @@ export default function LoginForm() {
 
     try {
       if (isSignUp) {
-        // Sign up - no email confirmation needed
         const passwordValidation = validatePassword(password);
         if (!passwordValidation.valid) {
           setError(passwordValidation.error || 'Invalid password');
@@ -39,85 +52,56 @@ export default function LoginForm() {
           return;
         }
 
-        const { data, error } = await supabase.auth.signUp({
+        const { error: signUpError } = await supabase.auth.signUp({
           email,
           password,
           options: {
             data: {
               full_name: fullName,
             },
-            emailRedirectTo: `${window.location.origin}/dashboard`,
+            emailRedirectTo: `${window.location.origin}/login`,
           },
         });
 
-        if (error) throw error;
+        if (signUpError) throw signUpError;
 
-        // Auto-confirm user (disable email confirmation)
-        if (data.user) {
-          try {
-            const confirmResponse = await fetch('/api/auth/auto-confirm', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                userId: data.user.id,
-                email: email,
-              }),
-            });
+        setSuccessMessage('Account created! Please check your inbox to confirm your email before signing in.');
+        setIsSignUp(false);
+        setPassword('');
+        setFullName('');
+        setLoading(false);
+        return;
+      }
 
-            if (confirmResponse.ok) {
-              // Auto-confirmed, sign in automatically
-              const { error: signInError } = await supabase.auth.signInWithPassword({
-                email,
-                password,
-              });
-              if (!signInError) {
-                router.push('/dashboard');
-                router.refresh();
-                return;
-              }
-            }
-          } catch (e) {
-            console.log('Auto-confirm not available, trying direct sign in:', e);
-            // Try to sign in anyway (if email confirmation is disabled in Supabase)
-            const { error: signInError } = await supabase.auth.signInWithPassword({
-              email,
-              password,
-            });
-            if (!signInError) {
-              router.push('/dashboard');
-              router.refresh();
-              return;
-            }
-          }
-        }
+      const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
 
-        // If we get here, sign up succeeded but auto-login didn't work
-        // Try signing in
-        const { error: signInError } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-        if (!signInError) {
-          router.push('/dashboard');
-          router.refresh();
+      if (signInError) {
+        if (signInError.message?.includes('Email not confirmed')) {
+          setError('Please confirm your email address before signing in. Check your inbox for a confirmation email.');
+        } else if (signInError.message?.includes('Invalid login credentials')) {
+          setError('Invalid email or password. Please check your credentials and try again.');
+        } else if (signInError.message?.includes('Session not found') || signInError.message?.includes('refresh_token_not_found')) {
+          setError('Your session could not be started automatically. Please try signing in again.');
         } else {
-          throw signInError;
+          setError(signInError.message || 'Unable to sign in. Please try again.');
         }
+        setLoading(false);
+        return;
+      }
+
+      await syncSessionWithServer(signInData.session ?? null);
+
+      if (typeof window !== 'undefined') {
+        window.location.assign(redirectTo);
       } else {
-        // Sign in
-        const { error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-
-        if (error) throw error;
-
-        router.push('/dashboard');
+        router.replace(redirectTo);
         router.refresh();
       }
     } catch (error: any) {
       console.error('Sign in error:', error);
-      // Provide more helpful error messages
       if (error.message?.includes('Invalid login credentials')) {
         setError('Invalid email or password. Please check your credentials and try again.');
       } else if (error.message?.includes('Email not confirmed')) {
@@ -134,13 +118,13 @@ export default function LoginForm() {
 
   return (
     <div className="bg-gray-900 rounded-2xl shadow-lg p-8 border border-gray-700">
-      {/* Toggle between Sign In and Sign Up */}
       <div className="flex gap-2 mb-6 p-1 bg-gray-800 rounded-lg">
         <button
           type="button"
           onClick={() => {
             setIsSignUp(false);
             setError(null);
+            setSuccessMessage(null);
           }}
           className={`flex-1 py-2 px-4 rounded-md font-semibold transition-all ${
             !isSignUp
@@ -155,6 +139,7 @@ export default function LoginForm() {
           onClick={() => {
             setIsSignUp(true);
             setError(null);
+            setSuccessMessage(null);
           }}
           className={`flex-1 py-2 px-4 rounded-md font-semibold transition-all ${
             isSignUp
@@ -166,6 +151,12 @@ export default function LoginForm() {
         </button>
       </div>
 
+      {successMessage && !isSignUp && (
+        <div className="mb-6 bg-green-900/40 border border-green-700 text-green-200 px-4 py-3 rounded-lg text-sm">
+          {successMessage}
+        </div>
+      )}
+
       <form onSubmit={handleSubmit} className="space-y-6">
         {error && (
           <div className="bg-red-900/50 border border-red-700 text-red-200 px-4 py-3 rounded-lg">
@@ -175,9 +166,9 @@ export default function LoginForm() {
 
         {isSignUp && (
           <div>
-          <label htmlFor="fullName" className="block text-sm font-medium text-gray-300 mb-2">
-            Full Name
-          </label>
+            <label htmlFor="fullName" className="block text-sm font-medium text-gray-300 mb-2">
+              Full Name
+            </label>
             <input
               id="fullName"
               type="text"
@@ -242,7 +233,7 @@ export default function LoginForm() {
       {!isSignUp && (
         <div className="mt-6 text-center">
           <p className="text-sm text-gray-400">
-            No email confirmation required. Your account is ready immediately.
+            After creating an account, please confirm your email before signing in.
           </p>
         </div>
       )}

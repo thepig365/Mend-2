@@ -4,12 +4,20 @@ An emotional healing ecosystem that unites AI-guided digital reflection with rea
 
 ## Features
 
-- **Emotion Intelligence**: AI-powered emotional understanding with 11 emotion types
+- **Emotion Intelligence**: AI-powered emotional understanding with 14 emotion types
 - **AI Reflections**: Claude-powered personalized reflections based on your emotions
 - **Mood Tracking**: Track your emotional journey with intensity levels and notes
 - **Reflection Library**: Browse, search, and filter all your reflections
 - **Christian Mode**: Optional Scripture and prayer guidance
 - **Dashboard**: View statistics, mood trends, and recent reflections
+
+## Voice Journaling (Beta)
+
+- Record your emotions directly in the journal using the built-in voice recorder
+- Audio is securely transcribed with OpenAI Whisper (`OPENAI_API_KEY` required)
+- The transcript autofills your journal entry for editing before reflection
+- Mend analyses tone (crying, yelling, trembling, etc.) and feeds it into the AI reflection
+- Future phases will add tone detection and audio playback for reflections
 
 ## Tech Stack
 
@@ -101,7 +109,7 @@ Mend/
 ## Key Features Implementation
 
 ### Emotion System
-- 11 emotion types: anxiety, grief, guilt, shame, anger, loneliness, sadness, hope, gratitude, joy, peace
+- 14 emotion types focused on negative emotions: disappointment, regret, anxiety, fear, loneliness, sadness, envy, resentment, guilt, shame, anger, betrayal, grief, despair
 - Emotion detection from natural language input
 - Emotion-specific AI prompts and content curation
 

@@ -61,7 +61,7 @@ npm run dev
 
 ## Testing
 
-Try generating a reflection at `/test/reflect`. The system will automatically use the configured provider.
+Sign in and generate a reflection at `/reflect`. The system will automatically use the configured provider.
 
 ## Pricing Comparison
 

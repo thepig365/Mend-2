@@ -5,7 +5,7 @@ import { Emotion } from '@/types';
 import { EMOTION_CONFIG } from '@/lib/emotions/config';
 import { getRandomBibleVerse } from '@/lib/emotions/scripture';
 import { getPrayerForEmotion } from '@/lib/emotions/prayers';
-import { ChevronDown, ChevronUp, Music, BookOpen, Quote, Heart, Sparkles, ExternalLink } from 'lucide-react';
+import { ChevronDown, ChevronUp, BookOpen, Quote, Heart, Sparkles } from 'lucide-react';
 
 interface EnhancedReflectionProps {
   reflection: {
@@ -26,7 +26,7 @@ interface ReflectionSection {
   title: string;
   content: string;
   icon: React.ReactNode;
-  type: 'music' | 'quote' | 'scripture' | 'prayer' | 'resources' | 'healing-prayer';
+  type: 'quote' | 'scripture' | 'prayer' | 'resources' | 'healing-prayer';
   links?: { text: string; url: string }[];
   bibleVerse?: { reference: string; text: string };
 }
@@ -62,16 +62,15 @@ export default function EnhancedReflection({ reflection, christianMode = false }
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
       
-      // Check for section headers (must be at start of line with **)
+      // Skip legacy music sections
       if (line.match(/^\*\*Music to Listen\*\*/i)) {
-        if (currentParagraph) paragraphs.push(currentParagraph);
-        if (currentSection) sections.push(createSection(currentSection));
-        currentSection = { title: 'Music to Listen', content: [], type: 'music' };
         currentParagraph = null;
+        currentSection = null;
         inParagraphs = false;
         continue;
       }
-      
+
+      // Check for section headers (must be at start of line with **)
       if (line.match(/^\*\*Great Thinkers Quote\*\*/i)) {
         if (currentParagraph) paragraphs.push(currentParagraph);
         if (currentSection) sections.push(createSection(currentSection));
@@ -165,7 +164,6 @@ export default function EnhancedReflection({ reflection, christianMode = false }
   const createSection = (section: { title: string; content: string[]; type?: string }): ReflectionSection => {
     let content = section.content.join('\n').trim();
     const iconMap = {
-      music: <Music className="w-5 h-5" />,
       quote: <Quote className="w-5 h-5" />,
       scripture: <BookOpen className="w-5 h-5" />,
       prayer: <Heart className="w-5 h-5" />,
@@ -174,35 +172,7 @@ export default function EnhancedReflection({ reflection, christianMode = false }
     };
     
     let links: { text: string; url: string }[] = [];
-    
-    // Parse music links - extract all songs
-    if (section.type === 'music') {
-      // Match all "Song Title" by Artist patterns
-      const musicPattern = /"([^"]+)"\s+by\s+([^\n"]+)/gi;
-      let match;
-      const songs: { song: string; artist: string }[] = [];
-      
-      while ((match = musicPattern.exec(content)) !== null) {
-        const song = match[1].trim();
-        const artist = match[2].trim().replace(/\.$/, ''); // Remove trailing period
-        songs.push({ song, artist });
-      }
-      
-      // Create clickable links for each song
-      songs.forEach(({ song, artist }) => {
-        const searchQuery = encodeURIComponent(`${song} ${artist}`);
-        links.push({
-          text: `${song} by ${artist}`,
-          url: `https://www.youtube.com/results?search_query=${searchQuery}`,
-        });
-      });
-      
-      // Clean up content to remove the song listings (they'll be shown as links)
-      if (songs.length > 0) {
-        content = 'Click on any song below to listen on YouTube:';
-      }
-    }
-    
+
     // Clean up quote section - remove header if present
     if (section.type === 'quote') {
       content = content.replace(/^Great Thinkers Quote:?\s*/i, '').trim();
@@ -286,19 +256,9 @@ export default function EnhancedReflection({ reflection, christianMode = false }
     sections = sections.filter(s => s.type !== 'scripture');
   }
 
-  // Ensure Music and Great Thinkers Quote sections always exist
-  const hasMusic = sections.some(s => s.type === 'music');
+  // Ensure Great Thinkers Quote sections always exist
   const hasQuote = sections.some(s => s.type === 'quote');
   const hasResources = sections.some(s => s.type === 'resources');
-
-  if (!hasMusic) {
-    sections.push({
-      title: 'Music to Listen',
-      content: 'Music can be a powerful companion in processing emotions. Consider exploring songs that resonate with your current feelings.',
-      icon: <Music className="w-5 h-5" />,
-      type: 'music',
-    });
-  }
 
   if (!hasQuote) {
     sections.push({
@@ -318,8 +278,8 @@ export default function EnhancedReflection({ reflection, christianMode = false }
     });
   }
 
-  // Sort sections in logical order: Healing by Praying (first), Music, Quote, Resources
-  const sectionOrder = ['healing-prayer', 'scripture', 'prayer', 'music', 'quote', 'resources'];
+  // Sort sections in logical order: Healing by Praying (first), Quote, Resources
+  const sectionOrder = ['healing-prayer', 'scripture', 'prayer', 'quote', 'resources'];
   sections.sort((a, b) => {
     const aIndex = sectionOrder.indexOf(a.type);
     const bIndex = sectionOrder.indexOf(b.type);
@@ -478,30 +438,9 @@ export default function EnhancedReflection({ reflection, christianMode = false }
                         section.type === 'scripture' ? 'bg-blue-900/40 border border-blue-700' :
                         section.type === 'prayer' ? 'bg-purple-900/40 border border-purple-700' :
                         section.type === 'quote' ? 'bg-amber-900/30 border border-amber-700/70' :
-                        section.type === 'music' ? 'bg-gray-800 border border-tiffany-blue/40' :
                         'bg-gray-800 border border-gray-700'
                       }`}>
-                        {/* Music Section - Show clickable links */}
-                        {section.type === 'music' && section.links && section.links.length > 0 ? (
-                          <div>
-                            <p className="text-gray-300 text-sm mb-4">Click on any song to listen on YouTube:</p>
-                            <div className="space-y-3">
-                              {section.links.map((link, linkIndex) => (
-                                <a
-                                  key={linkIndex}
-                                  href={link.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="flex items-center gap-3 px-4 py-3 bg-gray-700 rounded-lg border-2 border-tiffany-blue/40 hover:border-tiffany-blue/80 hover:bg-tiffany-blue/10 transition-all text-white font-medium group"
-                                >
-                                  <Music className="w-5 h-5 text-tiffany-light" />
-                                  <span className="flex-1">{link.text}</span>
-                                  <ExternalLink className="w-4 h-4 opacity-60 group-hover:opacity-100 text-tiffany-light" />
-                                </a>
-                              ))}
-                            </div>
-                          </div>
-                        ) : section.type === 'quote' ? (
+                        {section.type === 'quote' ? (
                           // Quote Section - Format nicely
                           <div className="space-y-3">
                             <blockquote className="text-lg italic text-gray-100 leading-relaxed border-l-4 border-amber-500 pl-4">

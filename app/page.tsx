@@ -117,8 +117,8 @@ export default async function HomePage() {
           <div className="grid md:grid-cols-3 gap-8">
             <FeatureCard
               icon="🕊️"
-              title="Emotion Intelligence"
-              description="AI-powered emotional understanding that personalizes your reflection experience based on your unique feelings and 14 distinct emotion types."
+              title="Emotional Intelligence"
+              description="Mend listens like the heart—recognizing 14 distinct emotional states and responding with Scripture, poetry, and wisdom tailored to what you’re truly feeling."
               gradient="from-blue-100 to-blue-50"
               delay={0}
             />
@@ -148,20 +148,27 @@ export default async function HomePage() {
               Understanding Your Emotions
             </h2>
             <p className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">
-              Mend recognizes 14 distinct negative emotions, ranked from light to heavy, 
+              Mend recognizes 14 distinct emotional states, from the gentle ache of disappointment to the weight of grief and despair,
               providing targeted support for each stage of your healing journey.
             </p>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 max-w-6xl mx-auto">
             {[
-              { emoji: '😞', label: 'Disappointment', color: 'from-gray-100 to-gray-50' },
+              { emoji: '😞', label: 'Disappointment', color: 'from-stone-100 to-stone-50' },
               { emoji: '😔', label: 'Regret', color: 'from-purple-100 to-purple-50' },
               { emoji: '😰', label: 'Anxiety', color: 'from-blue-100 to-blue-50' },
               { emoji: '😨', label: 'Fear', color: 'from-indigo-100 to-indigo-50' },
+              { emoji: '🌙', label: 'Loneliness', color: 'from-amber-100 to-amber-50' },
               { emoji: '💔', label: 'Sadness', color: 'from-slate-100 to-slate-50' },
+              { emoji: '😤', label: 'Envy', color: 'from-violet-100 to-violet-50' },
+              { emoji: '😠', label: 'Resentment', color: 'from-fuchsia-100 to-fuchsia-50' },
+              { emoji: '🌿', label: 'Guilt', color: 'from-lime-100 to-lime-50' },
+              { emoji: '😳', label: 'Shame', color: 'from-rose-100 to-rose-50' },
               { emoji: '🔥', label: 'Anger', color: 'from-red-100 to-red-50' },
-              { emoji: '💧', label: 'Grief', color: 'from-indigo-100 to-indigo-50' },
+              { emoji: '💔', label: 'Betrayal', color: 'from-orange-100 to-orange-50' },
+              { emoji: '💧', label: 'Grief', color: 'from-sky-100 to-sky-50' },
+              { emoji: '🌫️', label: 'Despair', color: 'from-gray-200 to-gray-100' },
             ].map((emotion, index) => (
               <div
                 key={emotion.label}
@@ -180,6 +187,15 @@ export default async function HomePage() {
             <LinkButton href="/how-it-works" variant="outline" size="md" className="inline-block">
               Explore All Emotions
               <ArrowRight className="w-4 h-4" />
+            </LinkButton>
+            <LinkButton
+              href="/dashboard/mood"
+              variant="primary"
+              size="md"
+              className="inline-block mt-4"
+              icon={<ArrowRight className="w-4 h-4" />}
+            >
+              Track Your Mood
             </LinkButton>
           </div>
         </div>

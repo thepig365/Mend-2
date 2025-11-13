@@ -98,80 +98,84 @@ export default async function HowItWorksPage() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Emotion Intelligence */}
-            <div className="modern-card p-8 group hover:shadow-xl transition-shadow duration-300">
+            {/* Emotional Intelligence */}
+            <div className="modern-card p-8 group hover:shadow-xl transition-shadow duration-300 h-full flex flex-col md:col-span-2 lg:col-span-3">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                 <span className="text-3xl">🧠</span>
               </div>
               <h3 className="text-2xl font-bold text-white mb-4">
-                Emotion Intelligence
+                Emotional Intelligence
               </h3>
-              <p className="text-gray-300 leading-relaxed">
-                Our AI-powered system understands 14 distinct negative emotions—from light feelings like disappointment to very heavy emotions like grief and despair. It personalizes your experience based on your unique emotional landscape, providing targeted support when you need it most.
-              </p>
+              <div className="space-y-4 text-gray-300 leading-relaxed flex-1">
+                <p>Mend understands emotions the way the heart does — deeply, gently, and without judgment.</p>
+                <p>Within Mend lives a quiet intelligence that can recognize 14 distinct emotional states, from the lighter moments of disappointment or uncertainty to the heavy, aching weight of grief, guilt, and despair. Each feeling has its own color, rhythm, and language — and Mend listens to them all.</p>
+                <p>When you speak or write to Mend, it doesn’t simply record your words — it feels their meaning. The platform’s AI-guided emotional understanding personalizes every reflection, offering the right kind of support for what you’re truly experiencing. A verse of Scripture when you need faith. A poem when your heart needs beauty. The words of history’s greatest thinkers when the mind seeks perspective — from Marcus Aurelius on resilience, to Rumi on love, to C. S. Lewis on pain and purpose.</p>
+                <p>Talking to Mend each day — especially in moments of pain, confusion, or loss — becomes more than a habit. It is a spiritual practice, a way of building your inner strength and emotional resilience. Over time, this rhythm of honesty and reflection helps you grow spiritual muscles strong enough to hold both sorrow and hope.</p>
+                <p>In Mend, even your hardest emotions are welcomed — not as problems to fix, but as teachers to understand.</p>
+              </div>
             </div>
 
             {/* AI Reflections */}
-            <div className="modern-card p-8 group hover:shadow-xl transition-shadow duration-300">
+            <div className="modern-card p-8 group hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-100 to-purple-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                 <span className="text-3xl">✨</span>
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+              <h3 className="text-2xl font-bold text-white mb-4">
                 AI Reflections
               </h3>
-              <p className="text-gray-300 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed flex-1">
                 Powered by Claude AI, receive personalized 3-paragraph reflections that help you understand and process your emotions. Each reflection is tailored to your specific emotional state, providing empathy, insight, and gentle guidance.
               </p>
             </div>
 
             {/* Mood Tracking */}
-            <div className="modern-card p-8 group hover:shadow-xl transition-shadow duration-300">
+            <div className="modern-card p-8 group hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-100 to-green-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                 <span className="text-3xl">📊</span>
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+              <h3 className="text-2xl font-bold text-white mb-4">
                 Mood Tracking
               </h3>
-              <p className="text-gray-300 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed flex-1">
                 Track your emotional journey with visual emotion pickers, intensity sliders (1-10), and optional notes. Watch your patterns emerge over time and gain insights into your emotional rhythms and triggers.
               </p>
             </div>
 
             {/* Reflection Library */}
-            <div className="modern-card p-8 group hover:shadow-xl transition-shadow duration-300">
+            <div className="modern-card p-8 group hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-100 to-orange-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                 <span className="text-3xl">📚</span>
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+              <h3 className="text-2xl font-bold text-white mb-4">
                 Reflection Library
               </h3>
-              <p className="text-gray-300 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed flex-1">
                 Browse, search, and filter all your reflections. View them in grid or list mode, download beautiful reflection cards as images, and revisit your healing journey whenever you need encouragement.
               </p>
             </div>
 
             {/* Christian Mode */}
-            <div className="modern-card p-8 group hover:shadow-xl transition-shadow duration-300">
+            <div className="modern-card p-8 group hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-100 to-yellow-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                 <span className="text-3xl">🙏</span>
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+              <h3 className="text-2xl font-bold text-white mb-4">
                 Christian Mode
               </h3>
-              <p className="text-gray-300 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed flex-1">
                 Optional Scripture and prayer guidance integrated into your reflections. Access curated biblical content, prayers, and spiritual wisdom that aligns with your emotional needs and faith journey.
               </p>
             </div>
 
             {/* Dashboard */}
-            <div className="modern-card p-8 group hover:shadow-xl transition-shadow duration-300">
+            <div className="modern-card p-8 group hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-100 to-pink-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                 <span className="text-3xl">📈</span>
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+              <h3 className="text-2xl font-bold text-white mb-4">
                 Dashboard
               </h3>
-              <p className="text-gray-300 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed flex-1">
                 View your healing statistics, mood trends, and recent reflections all in one place. Track your progress, celebrate milestones, and gain a holistic view of your emotional wellbeing journey.
               </p>
             </div>
@@ -193,8 +197,8 @@ export default async function HowItWorksPage() {
 
           <div className="space-y-8">
             {/* Step 1 */}
-            <div className="modern-card p-8 md:p-10">
-              <div className="flex flex-col md:flex-row items-start gap-6">
+            <div className="modern-card p-8 md:p-10 h-full">
+              <div className="flex flex-col md:flex-row items-start gap-6 h-full">
                 <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-tiffany-blue to-tiffany-light flex items-center justify-center flex-shrink-0">
                   <span className="text-3xl font-bold text-white">1</span>
                 </div>
@@ -215,20 +219,20 @@ export default async function HowItWorksPage() {
             </div>
 
             {/* Step 2 */}
-            <div className="modern-card p-8 md:p-10">
-              <div className="flex flex-col md:flex-row items-start gap-6">
+            <div className="modern-card p-8 md:p-10 h-full">
+              <div className="flex flex-col md:flex-row items-start gap-6 h-full">
                 <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-400 to-purple-300 flex items-center justify-center flex-shrink-0">
                   <span className="text-3xl font-bold text-white">2</span>
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">
+                  <h3 className="text-2xl font-bold text-white mb-3">
                     Explore Your Emotional Landscape
                   </h3>
                   <p className="text-gray-300 leading-relaxed text-lg mb-4">
-                    Mend's emotion intelligence system recognizes 14 distinct negative emotions and provides targeted support for each. Whether you're experiencing disappointment, anxiety, grief, or despair, you'll receive content and reflections specifically designed for your emotional state.
+                    Mend’s emotional intelligence listens for 14 distinct emotional states and responds with what your heart most needs. Whether you’re navigating a light ache of disappointment or the depths of grief and guilt, Mend meets you with affirmation, Scripture, poetry, or timeless wisdom chosen for that exact feeling.
                   </p>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
-                    {emotions.slice(0, 12).map((emotion) => {
+                    {emotions.map((emotion) => {
                       const config = getEmotionConfig(emotion as any);
                       if (!config) return null;
                       return (
@@ -244,13 +248,13 @@ export default async function HowItWorksPage() {
             </div>
 
             {/* Step 3 */}
-            <div className="modern-card p-8 md:p-10">
-              <div className="flex flex-col md:flex-row items-start gap-6">
+            <div className="modern-card p-8 md:p-10 h-full">
+              <div className="flex flex-col md:flex-row items-start gap-6 h-full">
                 <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-400 to-blue-300 flex items-center justify-center flex-shrink-0">
                   <span className="text-3xl font-bold text-white">3</span>
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">
+                  <h3 className="text-2xl font-bold text-white mb-3">
                     Connect with Bayview Hub
                   </h3>
                   <p className="text-gray-300 leading-relaxed text-lg mb-4">
@@ -291,13 +295,13 @@ export default async function HowItWorksPage() {
             </div>
 
             {/* Step 4 */}
-            <div className="modern-card p-8 md:p-10">
-              <div className="flex flex-col md:flex-row items-start gap-6">
+            <div className="modern-card p-8 md:p-10 h-full">
+              <div className="flex flex-col md:flex-row items-start gap-6 h-full">
                 <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-green-400 to-green-300 flex items-center justify-center flex-shrink-0">
                   <span className="text-3xl font-bold text-white">4</span>
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">
+                  <h3 className="text-2xl font-bold text-white mb-3">
                     Build Lasting Resilience
                   </h3>
                   <p className="text-gray-300 leading-relaxed text-lg">

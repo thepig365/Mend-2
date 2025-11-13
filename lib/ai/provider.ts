@@ -1,4 +1,4 @@
-import { Emotion } from '@/types';
+import { Emotion, VoiceEmotionHints } from '@/types';
 import { generateReflection as generateOpenAI } from './openai';
 import { generateReflection as generateClaude } from './claude';
 import { getRandomBibleVerse } from '@/lib/emotions/scripture';
@@ -23,7 +23,8 @@ export function getAIProvider(): AIProvider {
 export async function generateReflection(
   emotion: Emotion,
   userInput: string | null,
-  christianMode: boolean = false
+  christianMode: boolean = false,
+  voiceHints?: VoiceEmotionHints | null
 ): Promise<string> {
   const provider = getAIProvider();
   
@@ -47,23 +48,23 @@ export async function generateReflection(
 
   try {
     if (provider === 'openai') {
-      return await generateOpenAI(emotion, userInput, christianMode, bibleVerse);
+      return await generateOpenAI(emotion, userInput, christianMode, bibleVerse, voiceHints || undefined);
     } else {
-      return await generateClaude(emotion, userInput, christianMode, bibleVerse);
+      return await generateClaude(emotion, userInput, christianMode, bibleVerse, voiceHints || undefined);
     }
   } catch (error: any) {
     // If one provider fails and we have the other configured, try fallback
     if (provider === 'openai' && process.env.ANTHROPIC_API_KEY) {
       console.warn('OpenAI failed, falling back to Anthropic:', error.message);
       try {
-        return await generateClaude(emotion, userInput, christianMode, bibleVerse);
+        return await generateClaude(emotion, userInput, christianMode, bibleVerse, voiceHints || undefined);
       } catch (fallbackError) {
         throw error; // Throw original error
       }
     } else if (provider === 'anthropic' && process.env.OPENAI_API_KEY) {
       console.warn('Anthropic failed, falling back to OpenAI:', error.message);
       try {
-        return await generateOpenAI(emotion, userInput, christianMode, bibleVerse);
+        return await generateOpenAI(emotion, userInput, christianMode, bibleVerse, voiceHints || undefined);
       } catch (fallbackError) {
         throw error; // Throw original error
       }

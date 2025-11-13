@@ -58,25 +58,18 @@ export default async function AboutPage() {
           <div className="modern-card p-10 md:p-12">
             <h2 className="text-4xl font-bold text-white mb-6">Who is Mend?</h2>
             <div className="space-y-4 text-lg text-gray-300 leading-relaxed">
-              <p>
-                Mend is a comprehensive self-reconciliation platform designed to support
-                individuals on their journey toward emotional healing and inner peace. We
-                believe that healing is not a destination but a continuous process of
-                self-discovery, reflection, and growth.
-              </p>
-              <p>
-                Our platform bridges the gap between digital wellness tools and real-world
-                therapeutic experiences. Through AI-powered emotional intelligence, we provide
-                personalized reflections that help you understand and process your feelings.
-                But we go beyond the screen—Mend connects you with Bayview Hub in Mornington
-                Peninsula, where art therapy, community support, and in-person healing
-                experiences await.
-              </p>
-              <p>
-                Mend is more than an app; it's a compassionate companion on your path to
-                emotional wholeness, offering both the convenience of digital tools and the
-                profound connection of human-centered healing.
-              </p>
+              <p>Mend is a sanctuary for emotional healing — a place where reflection, creativity, and community come together.</p>
+              <p>It began as a simple idea: that healing isn’t a destination, but a living journey — one that grows with you through reflection, story, art, and connection. Mend helps you listen to your inner world, speak your truth, and turn emotion into expression.</p>
+              <p>Through our AI-guided emotional intelligence, Mend gently helps you understand your feelings and find words for what lives within. Whether you write or speak your reflections, Mend listens — with empathy, not judgment — and offers thoughtful responses through poetry, music, Scripture, and creative guidance that soothe the emotions you’re experiencing.</p>
+              <p>But Mend is more than a digital companion.</p>
+              <p>It’s a bridge to real life — a pathway that connects you to the vibrant world of Bayview Hub in the Mornington Peninsula, where reflection becomes community.</p>
+              <p>At Bayview Hub, healing continues through Art Therapy workshops, where stories and emotions find form in paint, clay, and color. In the Art Gallery, the quiet beauty of shared creation reminds us that we’re never alone in our struggles.</p>
+              <p>Step outside and you’ll find the Scenery Edible Gardens — a living reflection space where families plant, harvest, and reconnect with nature. The scent of soil and herbs blends with music, laughter, and conversation over food and wine, turning healing into celebration.</p>
+              <p>Through Mend, your private reflections grow roots in the real world — expressed through art, nature, music, and community.</p>
+              <p>Here, self-reconciliation becomes more than introspection; it becomes participation — a shared rhythm of renewal among people, creativity, and the landscape of Bayview.</p>
+              <p>Mend is not just an app.</p>
+              <p>It is a living movement of healing — where technology listens, art speaks, and community embraces.</p>
+              <p>A place to feel, to create, to belong.</p>
             </div>
           </div>
         </div>
