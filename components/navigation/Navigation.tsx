@@ -1,10 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 
 export default function Navigation() {
   const pathname = usePathname();
@@ -16,14 +15,12 @@ export default function Navigation() {
   useEffect(() => {
     let mounted = true;
 
-    // Check if Supabase is configured
     const hasSupabase = !!(
-      process.env.NEXT_PUBLIC_SUPABASE_URL && 
+      process.env.NEXT_PUBLIC_SUPABASE_URL &&
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
     );
 
     if (!hasSupabase) {
-      // Supabase not configured, continue without authentication
       if (mounted) {
         setUser(null);
         setLoading(false);
@@ -32,34 +29,45 @@ export default function Navigation() {
       return;
     }
 
-    setSupabaseAvailable(true);
-    const supabase = createClient();
+    let supabase: ReturnType<typeof createClient> | null = null;
+
+    try {
+      supabase = createClient();
+      setSupabaseAvailable(true);
+    } catch (error) {
+      console.warn('Supabase unavailable in navigation:', error);
+      if (mounted) {
+        setUser(null);
+        setLoading(false);
+        setSupabaseAvailable(false);
+      }
+      return;
+    }
 
     const getUser = async () => {
       try {
         const {
           data: { user },
           error,
-        } = await supabase.auth.getUser();
+        } = await supabase!.auth.getUser();
         if (mounted) {
           if (error) {
-            console.error('Error getting user:', error);
+            console.warn('Error getting user:', error);
           }
           setUser(user);
           setLoading(false);
         }
       } catch (error) {
-        console.error('Error getting user:', error);
+        console.warn('Error getting user:', error);
         if (mounted) {
           setLoading(false);
         }
       }
     };
+
     getUser();
 
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
       if (mounted) {
         setUser(session?.user ?? null);
         setLoading(false);
@@ -68,17 +76,18 @@ export default function Navigation() {
 
     return () => {
       mounted = false;
-      if (subscription) {
-        subscription.unsubscribe();
-      }
+      authListener?.subscription.unsubscribe();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleLogout = async () => {
     if (supabaseAvailable) {
-      const supabase = createClient();
-      await supabase.auth.signOut();
+      try {
+        const supabase = createClient();
+        await supabase.auth.signOut();
+      } catch (error) {
+        console.warn('Failed to sign out:', error);
+      }
     }
     router.push('/');
     router.refresh();
