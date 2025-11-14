@@ -2,6 +2,9 @@ import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import LoginForm from '@/components/auth/LoginForm';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function LoginPage() {
   // Check if Supabase is configured before trying to get user
   let user = null;
@@ -19,7 +22,9 @@ export default async function LoginPage() {
       }
     } catch (error) {
       // If Supabase fails, continue without user (allow login attempt)
-      console.warn('Supabase not available:', error);
+      if (process.env.NODE_ENV !== 'production') {
+        console.warn('Supabase not available while rendering login page:', error);
+      }
     }
   }
 

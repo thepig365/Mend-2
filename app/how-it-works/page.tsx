@@ -15,7 +15,9 @@ export default async function HowItWorksPage() {
       user = supabaseUser;
     } catch (error) {
       // If Supabase fails, continue without user
-      console.warn('Supabase not available');
+      if (process.env.NODE_ENV !== 'production') {
+        console.warn('Supabase not available while rendering /how-it-works:', error);
+      }
     }
   }
 
@@ -72,7 +74,7 @@ export default async function HowItWorksPage() {
             </h2>
             <div className="space-y-6 text-lg text-gray-300 leading-relaxed">
               <p>
-                Mend is built on a simple yet powerful idea: <strong>healing happens when digital tools meet human connection.</strong> We've created an ecosystem that starts with AI-powered emotional intelligence and extends into real-world therapeutic experiences.
+                Mend is built on a simple yet powerful idea: <strong>healing happens when digital tools meet human connection.</strong> We have created an ecosystem that starts with AI-powered emotional intelligence and extends into real-world therapeutic experiences.
               </p>
               <p>
                 Our platform recognizes that emotional healing is not a one-size-fits-all journey. Some days you need quiet reflection in your own space. Other days, you need the support of community, the expression of art, or the wisdom of shared experience. Mend provides both.
@@ -207,7 +209,7 @@ export default async function HowItWorksPage() {
                     Start with Digital Reflection
                   </h3>
                   <p className="text-gray-300 leading-relaxed text-lg mb-4">
-                    Begin your journey in the comfort of your own space. Use Mend's mood tracking to check in with yourself, then receive AI-powered reflections that help you understand and process your emotions.
+                    Begin your journey in the comfort of your own space. Use the Mend mood tracker to check in with yourself, then receive AI-powered reflections that help you understand and process your emotions.
                   </p>
                   <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4">
                     <li>Track your daily emotions with visual pickers</li>
@@ -258,7 +260,7 @@ export default async function HowItWorksPage() {
                     Connect with Bayview Hub
                   </h3>
                   <p className="text-gray-300 leading-relaxed text-lg mb-4">
-                    When you're ready to deepen your healing, Mend connects you with Bayview Hub in Mornington Peninsula. Here, digital reflection meets real-world therapeutic experiences:
+                    When you are ready to deepen your healing, Mend connects you with Bayview Hub in Mornington Peninsula. Here, digital reflection meets real-world therapeutic experiences:
                   </p>
                   <div className="grid md:grid-cols-2 gap-4 mt-4">
                     <div className="p-4 bg-gray-800 rounded-lg border border-gray-700">
@@ -304,8 +306,8 @@ export default async function HowItWorksPage() {
                   <h3 className="text-2xl font-bold text-white mb-3">
                     Build Lasting Resilience
                   </h3>
-                  <p className="text-gray-300 leading-relaxed text-lg">
-                    As you continue your journey, Mend helps you build emotional resilience. Track your progress, identify patterns, and celebrate growth. Your reflection library becomes a testament to your healing journey, and your dashboard shows how far you've come.
+                  <p className="text-gray-300 leading-relaxed text-lg mb-4">
+                    As you continue your journey, Mend helps you build emotional resilience. Track your progress, identify patterns, and celebrate growth. Your reflection library becomes a testament to your healing journey, and your dashboard shows how far you have come.
                   </p>
                 </div>
               </div>
@@ -328,7 +330,7 @@ export default async function HowItWorksPage() {
                   AI-Powered Intelligence
                 </h3>
                 <p className="text-gray-300 leading-relaxed mb-4">
-                  Mend uses Anthropic's Claude AI to generate empathetic, personalized reflections. Our emotion-specific prompts ensure that every reflection is tailored to your unique emotional state and healing needs.
+                  Mend uses the Anthropic Claude AI platform to generate empathetic, personalized reflections. Our emotion-specific prompts ensure that every reflection is tailored to your unique emotional state and healing needs.
                 </p>
                 <ul className="list-disc list-inside text-gray-300 space-y-2">
                   <li>Natural language emotion detection</li>

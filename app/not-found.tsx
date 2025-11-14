@@ -7,7 +7,7 @@ export default function NotFound() {
         <div className="text-6xl mb-4 text-white">404</div>
         <h1 className="text-3xl font-bold text-white mb-2">Page Not Found</h1>
         <p className="text-gray-300 mb-8">
-          The page you're looking for doesn't exist or has been moved.
+          The page you are looking for does not exist or has been moved.
         </p>
         <Link
           href="/"

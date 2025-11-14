@@ -13,7 +13,7 @@ export default function ContentCard({ content }: ContentCardProps) {
       <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
         <div className="text-sm font-semibold text-blue-900 mb-2">Scripture</div>
         <div className="text-blue-800 font-serif text-lg leading-relaxed mb-2">
-          "{content.content.text}"
+          &ldquo;{content.content.text}&rdquo;
         </div>
         <div className="text-sm text-blue-700 font-medium">
           — {content.content.reference}
@@ -27,7 +27,7 @@ export default function ContentCard({ content }: ContentCardProps) {
       <div className="mt-6 p-4 bg-purple-50 border border-purple-200 rounded-lg">
         <div className="text-sm font-semibold text-purple-900 mb-2">Quote</div>
         <div className="text-purple-800 font-serif text-lg leading-relaxed mb-2">
-          "{content.content.text}"
+          &ldquo;{content.content.text}&rdquo;
         </div>
         <div className="text-sm text-purple-700 font-medium">
           — {content.content.author}

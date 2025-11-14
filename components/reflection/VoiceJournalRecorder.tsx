@@ -65,13 +65,13 @@ export default function VoiceJournalRecorder({ onTranscript, canRecord }: VoiceJ
     }
   };
 
-  const normaliseEmotion = (value?: string | null): Emotion | null => {
+  const normaliseEmotion = useCallback((value?: string | null): Emotion | null => {
     if (!value) return null;
     const key = value.toLowerCase().trim();
     return EMOTION_MAP[key] ?? null;
-  };
+  }, []);
 
-  const parseAnalysis = (data: any): VoiceEmotionHints | undefined => {
+  const parseAnalysis = useCallback((data: any): VoiceEmotionHints | undefined => {
     if (!data) return undefined;
     try {
       const primary = normaliseEmotion(data.primaryEmotion || data.primary_emotion);
@@ -94,7 +94,7 @@ export default function VoiceJournalRecorder({ onTranscript, canRecord }: VoiceJ
       console.warn('Unable to parse voice emotion analysis:', err);
       return undefined;
     }
-  };
+  }, [normaliseEmotion]);
 
   const handleStop = useCallback(async () => {
     const audioBlob = new Blob(chunksRef.current, { type: 'audio/webm' });
@@ -144,7 +144,7 @@ export default function VoiceJournalRecorder({ onTranscript, canRecord }: VoiceJ
     } finally {
       setIsTranscribing(false);
     }
-  }, [onTranscript]);
+  }, [onTranscript, parseAnalysis]);
 
   const toggleRecording = async () => {
     if (!canRecord) {

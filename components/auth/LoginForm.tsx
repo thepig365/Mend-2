@@ -16,7 +16,23 @@ export default function LoginForm() {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const router = useRouter();
   const searchParams = useSearchParams();
-  const supabase = createClient();
+  const [clientState] = useState(() => {
+    try {
+      return {
+        client: createClient(),
+        error: null as string | null,
+      };
+    } catch (initializationError: any) {
+      console.error('Supabase client failed to initialize in LoginForm:', initializationError);
+      return {
+        client: null,
+        error:
+          'Supabase is not configured. Please set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in your environment to enable sign in.',
+      };
+    }
+  });
+  const supabase = clientState.client;
+  const supabaseInitError = clientState.error;
 
   const redirectTo = searchParams.get('redirect') || '/dashboard';
 
@@ -36,6 +52,12 @@ export default function LoginForm() {
     e.preventDefault();
     setLoading(true);
     setError(null);
+
+    if (!supabase) {
+      setError(supabaseInitError || 'Supabase is not configured. Please configure your Supabase environment keys.');
+      setLoading(false);
+      return;
+    }
 
     if (!validateEmail(email)) {
       setError('Please enter a valid email address');
@@ -115,6 +137,22 @@ export default function LoginForm() {
       setLoading(false);
     }
   };
+
+  if (!supabase) {
+    return (
+      <div className="bg-gray-900 rounded-2xl shadow-lg p-8 border border-gray-700 text-center space-y-4">
+        <div className="text-5xl">🛠️</div>
+        <h2 className="text-2xl font-bold text-white">Supabase Configuration Needed</h2>
+        <p className="text-gray-300">
+          {supabaseInitError ||
+            'Supabase environment variables are missing. Please add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to your .env.local file, then restart the dev server.'}
+        </p>
+        <p className="text-sm text-gray-500">
+          Once the keys are in place, refresh this page to enable sign in and sign up.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-gray-900 rounded-2xl shadow-lg p-8 border border-gray-700">

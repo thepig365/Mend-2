@@ -16,7 +16,9 @@ export default async function AboutPage() {
       user = supabaseUser;
     } catch (error) {
       // If Supabase fails, continue without user
-      console.warn('Supabase not available');
+      if (process.env.NODE_ENV !== 'production') {
+        console.warn('Supabase not available while rendering /about:', error);
+      }
     }
   }
 
@@ -139,7 +141,7 @@ export default async function AboutPage() {
                 No Clear Path Forward
               </h3>
               <p className="text-gray-300 leading-relaxed">
-                When you're struggling emotionally, it's hard to know where to start or
+                When you are struggling emotionally, it is hard to know where to start or
                 how to move forward. Mend provides a structured yet flexible approach to
                 healing, with personalized reflections, mood tracking, and clear pathways
                 to both digital and in-person support.
@@ -157,7 +159,7 @@ export default async function AboutPage() {
               Understanding Difficult Emotions
             </h2>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              All emotions are valid and serve a purpose. Here's how Mend helps you work
+              All emotions are valid and serve a purpose. Here is how Mend helps you work
               through challenging feelings:
             </p>
           </div>
@@ -174,15 +176,15 @@ export default async function AboutPage() {
                     <h3 className="text-xl font-bold text-white">{config.label}</h3>
                   </div>
                   <p className="text-gray-300 text-sm leading-relaxed">
-                    {emotion === 'disappointment' && 'Disappointment comes when expectations aren\'t met. Mend helps you process these feelings and find acceptance and growth.'}
+                    {emotion === 'disappointment' && 'Disappointment comes when expectations are not met. Mend helps you process these feelings and find acceptance and growth.'}
                     {emotion === 'regret' && 'Regret reflects on past choices. Mend guides you to learn from the past and move forward with self-forgiveness.'}
-                    {emotion === 'anxiety' && 'Anxiety is your body\'s response to perceived threats. Mend helps you identify triggers and develop healthy coping strategies.'}
+                    {emotion === 'anxiety' && 'Anxiety reflects how your body responds to perceived threats. Mend helps you identify triggers and develop healthy coping strategies.'}
                     {emotion === 'fear' && 'Fear protects us but can also paralyze. Mend helps you understand your fears and find courage to face them.'}
                     {emotion === 'loneliness' && 'Loneliness reflects a need for connection. Mend connects you with community and helps you build meaningful relationships.'}
                     {emotion === 'sadness' && 'Sadness allows us to process loss and disappointment. Mend provides a safe space to feel and understand your sadness.'}
                     {emotion === 'envy' && 'Envy reveals unmet needs and desires. Mend helps you shift from comparison to contentment and gratitude.'}
                     {emotion === 'resentment' && 'Resentment holds onto past hurts. Mend guides you toward forgiveness and release from bitterness.'}
-                    {emotion === 'guilt' && 'Guilt signals when we\'ve acted against our values. Mend guides you toward self-forgiveness and making amends where possible.'}
+                    {emotion === 'guilt' && 'Guilt signals when we have acted against our values. Mend guides you toward self-forgiveness and making amends where possible.'}
                     {emotion === 'shame' && 'Shame makes us feel fundamentally flawed. Mend helps you separate your actions from your worth and rebuild self-compassion.'}
                     {emotion === 'anger' && 'Anger protects us from harm but can be destructive. Mend helps you understand its message and express it healthily.'}
                     {emotion === 'betrayal' && 'Betrayal breaks trust and causes deep pain. Mend helps you process the hurt and rebuild trust in yourself and others.'}
@@ -220,8 +222,8 @@ export default async function AboutPage() {
                     Acknowledge Your Feelings
                   </h3>
                   <p className="text-gray-300 leading-relaxed text-lg">
-                    The first step to healing is acknowledging what you're feeling without
-                    judgment. Use Mend's mood tracking to regularly check in with yourself
+                    The first step to healing is acknowledging what you are feeling without
+                    judgment. Use the Mend mood tracker to regularly check in with yourself
                     and identify patterns in your emotional landscape.
                   </p>
                 </div>
@@ -239,9 +241,9 @@ export default async function AboutPage() {
                   </h3>
                   <p className="text-gray-300 leading-relaxed text-lg">
                     Through AI-guided reflections, explore your emotions with curiosity
-                    rather than criticism. Mend's personalized reflections help you
+                    rather than criticism. Mend offers personalized reflections to help you
                     understand the roots of your feelings and see yourself with the same
-                    compassion you'd offer a friend.
+                    compassion you would offer a friend.
                   </p>
                 </div>
               </div>
@@ -257,7 +259,7 @@ export default async function AboutPage() {
                     Process and Release
                   </h3>
                   <p className="text-gray-300 leading-relaxed text-lg">
-                    Writing about your experiences helps process difficult emotions. Mend's
+                    Writing about your experiences helps process difficult emotions. The Mend
                     reflection library becomes a safe space to express yourself fully,
                     download your insights, and track your healing journey over time.
                   </p>
@@ -295,7 +297,7 @@ export default async function AboutPage() {
                   </h3>
                   <p className="text-gray-300 leading-relaxed text-lg">
                     Self-reconciliation requires forgiving yourself for past mistakes and
-                    accepting your humanity. Mend's content library provides Scripture,
+                    accepting your humanity. The Mend content library provides Scripture,
                     quotes, and wisdom to support you in this journey toward self-acceptance.
                   </p>
                 </div>
@@ -349,7 +351,7 @@ export default async function AboutPage() {
               </p>
               <p>
                 <strong>Community Connection:</strong> Healing happens in relationship.
-                Mend connects you with Bayview Hub's healing gardens, support groups, art
+                Mend connects you with the Bayview Hub healing gardens, support groups, art
                 therapy workshops, and gallery exhibitions—creating a bridge between digital
                 wellness and human connection.
               </p>

@@ -32,13 +32,14 @@ export interface VoiceEmotionHints {
 
 export interface Reflection {
   id: string;
-  userId: string;
+  user_id?: string;
   emotion: Emotion;
-  userInput: string | null;
-  aiSummary: string;
-  reflectionType: string;
+  user_input: string | null;
+  ai_summary: string;
+  reflection_type: string;
   created_at: string;
-  updated_at: string;
+  updated_at?: string;
+  emotion_hints?: VoiceEmotionHints | null;
 }
 
 export interface MoodEntry {

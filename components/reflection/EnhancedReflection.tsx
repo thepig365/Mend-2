@@ -287,12 +287,23 @@ export default function EnhancedReflection({ reflection, christianMode = false }
   });
 
   // Ensure "Healing by Praying" section is expanded by default
+  const healingPrayerIndex = sections.findIndex(s => s.type === 'healing-prayer');
+  const healingPrayerKey = healingPrayerIndex >= 0 ? `section-${healingPrayerIndex}` : null;
+
   useEffect(() => {
-    const healingPrayerIndex = sections.findIndex(s => s.type === 'healing-prayer');
-    if (healingPrayerIndex >= 0 && !expandedSections.has(`section-${healingPrayerIndex}`)) {
-      setExpandedSections(prev => new Set([...prev, `section-${healingPrayerIndex}`]));
+    if (!healingPrayerKey) {
+      return;
     }
-  }, [sections.length]); // Only run when sections change
+
+    setExpandedSections(prev => {
+      if (prev.has(healingPrayerKey)) {
+        return prev;
+      }
+      const next = new Set(prev);
+      next.add(healingPrayerKey);
+      return next;
+    });
+  }, [healingPrayerKey]);
 
   return (
     <div className="bg-gray-900 rounded-2xl border border-gray-700 shadow-xl overflow-hidden animate-scale-in">
@@ -409,7 +420,7 @@ export default function EnhancedReflection({ reflection, christianMode = false }
                             <div className="flex-1">
                               <h4 className="text-xl font-bold text-white mb-4">Bible Scripture</h4>
                               <blockquote className="text-2xl text-gray-100 leading-relaxed font-serif mb-4 italic">
-                                "{section.bibleVerse.text}"
+                                &ldquo;{section.bibleVerse.text}&rdquo;
                               </blockquote>
                               <p className="text-base font-semibold text-blue-400">
                                 — {section.bibleVerse.reference}

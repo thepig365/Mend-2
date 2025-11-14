@@ -10,6 +10,27 @@ import LinkButton from '@/components/ui/LinkButton';
 import { Sparkles, TrendingUp, Heart } from 'lucide-react';
 
 export default async function DashboardPage() {
+  const supabaseConfigured = Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
+
+  if (!supabaseConfigured) {
+    return (
+      <div className="bg-black min-h-screen flex items-center">
+        <div className="container mx-auto px-4 py-12 max-w-3xl">
+          <div className="modern-card p-10 text-center">
+            <h1 className="text-4xl font-bold text-white mb-4">Supabase Configuration Required</h1>
+            <p className="text-lg text-gray-300">
+              To view your dashboard, please add <code className="bg-gray-800 px-2 py-1 rounded">NEXT_PUBLIC_SUPABASE_URL</code> and
+              <code className="bg-gray-800 px-2 py-1 rounded ml-2">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to your <code>.env.local</code>,
+              then restart the development server.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const supabase = await createClient();
   const {
     data: { user },
@@ -36,7 +57,7 @@ export default async function DashboardPage() {
                 Welcome Back
               </h1>
               <p className="text-xl md:text-2xl text-gray-300">
-                Here's your healing journey overview
+                Here is your healing journey overview
               </p>
             </div>
             <LinkButton

@@ -38,7 +38,7 @@ export default function QuickActions() {
               Track Mood
             </h3>
             <p className="text-gray-300 leading-relaxed">
-              Log how you're feeling today and track patterns over time
+              Log how you are feeling today and track patterns over time
             </p>
           </div>
           <div className="text-purple-600 opacity-0 group-hover:opacity-100 transition-opacity">

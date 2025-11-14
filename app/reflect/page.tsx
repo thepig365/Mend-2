@@ -3,7 +3,34 @@ import { createClient } from '@/lib/supabase/server';
 import LinkButton from '@/components/ui/LinkButton';
 import { LogIn } from 'lucide-react';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function ReflectPage() {
+  const supabaseConfigured = Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
+
+  if (!supabaseConfigured) {
+    if (process.env.NODE_ENV !== 'production') {
+      console.warn('Supabase not configured; rendering /reflect without persistence.');
+    }
+    return (
+      <div className="bg-black min-h-screen flex items-center">
+        <div className="container mx-auto px-4 py-12 max-w-4xl">
+          <div className="modern-card p-12 text-center">
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+              Supabase Configuration Required
+            </h1>
+            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+              Please configure your Supabase credentials to enable journaling and reflection saving.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   let user = null;
 
   try {
@@ -13,7 +40,9 @@ export default async function ReflectPage() {
     } = await supabase.auth.getUser();
     user = supabaseUser;
   } catch (error) {
-    console.error('Supabase not available', error);
+    if (process.env.NODE_ENV !== 'production') {
+      console.error('Supabase not available while rendering /reflect:', error);
+    }
     return (
       <div className="bg-black min-h-screen flex items-center">
         <div className="container mx-auto px-4 py-12 max-w-4xl">

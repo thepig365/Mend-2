@@ -3,6 +3,9 @@ import { getRandomContentByEmotion } from '@/lib/db/queries';
 import { Emotion } from '@/types';
 import { NextResponse } from 'next/server';
 
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
@@ -30,7 +33,9 @@ export async function GET(request: Request) {
 
     return NextResponse.json({ content });
   } catch (error: any) {
-    console.error('Error fetching content:', error);
+    if (process.env.NODE_ENV !== 'production') {
+      console.error('Error fetching content:', error);
+    }
     // Return null instead of error to allow app to continue
     return NextResponse.json({ content: null });
   }

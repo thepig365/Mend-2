@@ -15,16 +15,22 @@ export async function createClient() {
 
   return createServerClient(supabaseUrl, supabaseAnonKey, {
     cookies: {
-      getAll() {
-        return cookieStore.getAll();
+      get(name: string) {
+        return cookieStore.get(name)?.value;
       },
-      setAll(cookiesToSet) {
+      set(name: string, value: string, options?: Parameters<typeof cookieStore.set>[2]) {
         try {
-          cookiesToSet.forEach(({ name, value, options }) =>
-            cookieStore.set(name, value, options)
-          );
+          cookieStore.set(name, value, options);
         } catch {
-          // The `setAll` method was called from a Server Component.
+          // The `set` method was called from a Server Component.
+          // This can be ignored if you have middleware refreshing sessions.
+        }
+      },
+      remove(name: string, _options?: Parameters<typeof cookieStore.set>[2]) {
+        try {
+          cookieStore.delete(name);
+        } catch {
+          // The `remove` method was called from a Server Component.
           // This can be ignored if you have middleware refreshing sessions.
         }
       },

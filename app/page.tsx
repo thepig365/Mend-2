@@ -23,7 +23,9 @@ export default async function HomePage() {
       }
     } catch (error) {
       // If Supabase fails, continue without user
-      console.warn('Supabase not available');
+      if (process.env.NODE_ENV !== 'production') {
+        console.warn('Supabase not available while rendering home page:', error);
+      }
     }
   }
 

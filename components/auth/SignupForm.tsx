@@ -15,12 +15,34 @@ export default function SignupForm() {
   const [success, setSuccess] = useState(false);
   const [needsConfirmation, setNeedsConfirmation] = useState(false);
   const router = useRouter();
-  const supabase = createClient();
+  const [clientState] = useState(() => {
+    try {
+      return {
+        client: createClient(),
+        error: null as string | null,
+      };
+    } catch (initializationError: any) {
+      console.error('Supabase client failed to initialize in SignupForm:', initializationError);
+      return {
+        client: null,
+        error:
+          'Supabase is not configured. Please set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in your environment to enable account creation.',
+      };
+    }
+  });
+  const supabase = clientState.client;
+  const supabaseInitError = clientState.error;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
+
+    if (!supabase) {
+      setError(supabaseInitError || 'Supabase is not configured. Please add your Supabase environment keys and restart the app.');
+      setLoading(false);
+      return;
+    }
 
     // Note: We'll let Supabase handle the error if not configured
 
@@ -105,6 +127,22 @@ export default function SignupForm() {
     }
   };
 
+  if (!supabase) {
+    return (
+      <div className="bg-gray-900 rounded-2xl shadow-lg p-8 border border-gray-700 text-center space-y-4">
+        <div className="text-5xl">🛠️</div>
+        <h2 className="text-2xl font-bold text-white">Supabase Configuration Needed</h2>
+        <p className="text-gray-300">
+          {supabaseInitError ||
+            'Supabase environment variables are missing. Please add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to your .env.local file, then restart the dev server.'}
+        </p>
+        <p className="text-sm text-gray-500">
+          After the keys are configured, refresh this page to enable account creation and login.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-gray-900 rounded-2xl shadow-lg p-8 border border-gray-700">
       {success && needsConfirmation ? (
@@ -112,7 +150,7 @@ export default function SignupForm() {
           <div className="text-5xl mb-4">✉️</div>
           <h2 className="text-2xl font-bold text-white mb-3">Check Your Email</h2>
           <p className="text-gray-300 mb-4">
-            We've sent a confirmation email to <strong className="text-white">{email}</strong>
+            We have sent a confirmation email to <strong className="text-white">{email}</strong>
           </p>
           <p className="text-sm text-gray-400 mb-6">
             Please click the link in the email to confirm your account and complete your registration.
@@ -127,6 +165,11 @@ export default function SignupForm() {
               onClick={async () => {
                 setLoading(true);
                 setError(null);
+                if (!supabase) {
+                  setError(supabaseInitError || 'Supabase is not configured.');
+                  setLoading(false);
+                  return;
+                }
                 const { error } = await supabase.auth.resend({
                   type: 'signup',
                   email: email,
